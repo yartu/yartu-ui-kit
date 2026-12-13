@@ -108,6 +108,16 @@ defineEmits(['select', 'add']);
   border-radius: 9999px;
   box-shadow: 0 0 0 2px rgb(var(--yc-rail));
 }
+.yc-rail__lock {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  background: rgb(var(--yc-rail));
+  color: #fff;
+  font-size: 10px;
+}
 .yc-rail__add {
   display: inline-flex;
   width: 40px;

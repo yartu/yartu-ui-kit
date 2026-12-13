@@ -1,10 +1,10 @@
 <template>
-  <aside class="yc-panel" :aria-label="title">
+  <aside class="yc-panel" :class="{ 'yc-panel--back': back }" :aria-label="title">
     <header class="yc-panel__head">
-      <y-chat-icon-button v-if="back" icon="yi yi-arrow-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
+      <y-chat-icon-button v-if="back" class="yc-panel__back" icon="yi yi-arrow-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
       <h2 class="yc-panel__title" dir="auto">{{ title }}</h2>
       <slot name="actions"></slot>
-      <y-chat-icon-button icon="yi yi-close" :label="chatT('close')" @click="$emit('close')" />
+      <y-chat-icon-button class="yc-panel__close" icon="yi yi-close" :label="chatT('close')" @click="$emit('close')" />
     </header>
     <y-chat-panel-tabs v-if="tabs.length" :tabs="tabs" :model-value="modelValue" @update:model-value="(v) => $emit('update:modelValue', v)" />
     <div :id="modelValue ? `yc-tabpanel-${modelValue}` : undefined" class="yc-panel__body yc-scroll" :role="tabs.length ? 'tabpanel' : undefined" :aria-labelledby="modelValue ? `yc-tab-${modelValue}` : undefined">
@@ -59,9 +59,21 @@ defineEmits(['close', 'back', 'update:modelValue']);
   font-weight: 800;
 }
 .yc-panel__body {
+  display: flex;
   min-height: 0;
   flex: 1;
+  flex-direction: column;
   overflow-y: auto;
+}
+@media (min-width: 768px) {
+  .yc-panel__back {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .yc-panel--back .yc-panel__close {
+    display: none;
+  }
 }
 .yc-panel__foot {
   flex: none;

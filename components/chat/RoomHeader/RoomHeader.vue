@@ -105,6 +105,19 @@ defineEmits(['back', 'topic']);
   display: flex;
   align-items: center;
 }
+.yc-rh__people {
+  display: inline-flex;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding-inline: 8px;
+  color: rgb(var(--yc-text-2));
+  transition: background-color var(--yc-dur);
+}
+.yc-rh__people:hover {
+  background: rgb(var(--yc-hover-strong));
+}
 .yc-rh__calls {
   display: flex;
   align-items: center;
