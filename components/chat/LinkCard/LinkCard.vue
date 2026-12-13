@@ -56,11 +56,11 @@ const safeHref = computed(() => (/^(https?:|mailto:)/i.test(props.href.trim()) ?
 }
 .yc-link__site {
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-link__title {
   color: rgb(var(--yc-accent));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
   line-height: 20px;
 }
@@ -70,7 +70,7 @@ const safeHref = computed(() => (/^(https?:|mailto:)/i.test(props.href.trim()) ?
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   color: rgb(var(--yc-text-2));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   line-height: 18px;
 }
 </style>

@@ -52,12 +52,12 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
   font-weight: 800;
 }
 .yc-call__state {
   color: rgb(255 255 255 / 0.72);
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
 }
 .yc-call__actions {
   display: flex;

@@ -46,12 +46,12 @@ const id = `yc-set-${useId()}`;
 }
 .yc-set__title {
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
 }
 .yc-set__desc {
   color: rgb(var(--yc-muted));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   line-height: 18px;
 }
 .yc-set__control {

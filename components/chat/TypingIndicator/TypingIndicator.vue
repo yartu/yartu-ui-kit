@@ -32,7 +32,7 @@ const text = computed(() => {
   gap: 8px;
   padding: 2px 4px;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-weight: 600;
 }
 .yc-typing__dots {

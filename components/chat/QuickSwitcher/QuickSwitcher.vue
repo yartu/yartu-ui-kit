@@ -119,7 +119,7 @@ const choose = (it) => {
   border-bottom: 1px solid rgb(var(--yc-line));
   padding: 0 16px;
   color: rgb(var(--yc-muted));
-  font-size: 18px;
+  font-size: var(--yc-fs-xl);
 }
 .yc-qs__input input {
   height: 52px;
@@ -127,7 +127,7 @@ const choose = (it) => {
   border: 0;
   background: transparent;
   color: rgb(var(--yc-text));
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
   outline: none;
 }
 .yc-qs__kbd {
@@ -135,7 +135,7 @@ const choose = (it) => {
   border-radius: 6px;
   padding: 1px 6px;
   font-family: inherit;
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
 }
 .yc-qs__list {
   max-height: 340px;
@@ -163,17 +163,17 @@ const choose = (it) => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
 }
 .yc-qs__hint {
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-qs__none {
   padding: 24px;
   color: rgb(var(--yc-muted));
   text-align: center;
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
 }
 </style>

@@ -76,14 +76,14 @@ const stateLabel = computed(() => {
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
 }
 .yc-meet__meta {
   display: flex;
   gap: 8px;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-meet__state {
   font-weight: 700;

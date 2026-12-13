@@ -59,7 +59,7 @@ defineExpose({ focus: () => el.value?.focus() });
   border: 0;
   background: transparent;
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   outline: none;
 }
 .yc-search .yc-search__input:focus-visible {
@@ -74,7 +74,7 @@ defineExpose({ focus: () => el.value?.focus() });
   border-radius: 6px;
   padding: 0 6px;
   color: rgb(var(--yc-muted));
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
   font-weight: 600;
   line-height: 18px;
 }
@@ -83,7 +83,7 @@ defineExpose({ focus: () => el.value?.focus() });
     height: 44px;
   }
   .yc-search__input {
-    font-size: 16px;
+    font-size: var(--yc-fs-lg);
   }
 }
 </style>

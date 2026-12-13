@@ -146,7 +146,7 @@ const mutedLabel = computed(() => chatT('muted'));
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 500;
   line-height: 20px;
 }
@@ -158,7 +158,7 @@ const mutedLabel = computed(() => chatT('muted'));
 .yc-room__time {
   flex: none;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-room__preview {
   min-width: 0;
@@ -167,7 +167,7 @@ const mutedLabel = computed(() => chatT('muted'));
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-muted));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   line-height: 18px;
 }
 .yc-room--unread .yc-room__preview {
@@ -176,7 +176,7 @@ const mutedLabel = computed(() => chatT('muted'));
 .yc-room__muted {
   flex: none;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-room__tail {
   display: inline-flex;

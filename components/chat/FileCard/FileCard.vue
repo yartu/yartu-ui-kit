@@ -47,7 +47,7 @@ const iconClass = computed(() => ({ image: 'yi yi-image', video: 'yi yi-video', 
   border-radius: var(--yc-r-md);
   background: rgb(var(--yc-accent) / 0.12);
   color: rgb(var(--yc-accent));
-  font-size: 18px;
+  font-size: var(--yc-fs-xl);
 }
 .yc-file__icon--drive {
   background: rgb(var(--y-green) / 0.14);
@@ -69,13 +69,13 @@ const iconClass = computed(() => ({ image: 'yi yi-image', video: 'yi yi-video', 
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
   line-height: 20px;
 }
 .yc-file__meta {
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-file__actions {
   display: inline-flex;

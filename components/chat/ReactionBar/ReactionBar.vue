@@ -51,7 +51,7 @@ defineEmits(['toggle', 'add']);
   background: rgb(var(--yc-hover));
   padding: 0 9px;
   color: rgb(var(--yc-text-2));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   font-weight: 600;
   transition: background-color var(--yc-dur), border-color var(--yc-dur), transform 90ms;
 }
@@ -67,7 +67,7 @@ defineEmits(['toggle', 'add']);
   color: rgb(var(--yc-accent));
 }
 .yc-rx__emoji {
-  font-size: 15px;
+  font-size: var(--yc-fs-md);
   line-height: 1;
 }
 .yc-rx__count {

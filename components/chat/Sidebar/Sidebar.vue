@@ -35,7 +35,7 @@ defineProps({ label: { type: String, default: '' } });
   align-items: center;
   gap: 8px;
   padding-inline: 16px 10px;
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
   font-weight: 800;
   color: rgb(var(--yc-text));
 }

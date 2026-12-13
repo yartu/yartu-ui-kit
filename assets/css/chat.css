@@ -33,6 +33,14 @@
   --yc-shadow-float: 0 1px 2px rgb(13 30 91 / 0.08), 0 4px 12px rgb(13 30 91 / 0.08);
   --yc-shadow-modal: 0 24px 64px rgb(13 30 91 / 0.28);
 
+  --yc-fs-2xs: 11px;
+  --yc-fs-xs: 12px;
+  --yc-fs-sm: 13px;
+  --yc-fs-base: 14px;
+  --yc-fs-md: 15px;
+  --yc-fs-lg: 16px;
+  --yc-fs-xl: 18px;
+  --yc-on-rail: 255 255 255;
   --yc-avatar: 36px;
   --yc-row-py: 6px;
   --yc-gap: 12px;
@@ -49,13 +57,13 @@
 .dark {
   --yc-rail: 12 12 15;
   --yc-rail-hover: 255 255 255;
-  --yc-side: 30 30 34;
-  --yc-side-hover: 40 40 46;
+  --yc-side: 36 36 41;
+  --yc-side-hover: 46 46 52;
   --yc-side-active: 92 131 255;
   --yc-accent-solid: 58 94 224;
   --yc-raised: 36 36 41;
   --yc-hover: 31 31 36;
-  --yc-hover-strong: 44 44 50;
+  --yc-hover-strong: 52 52 59;
   --yc-muted: 160 160 168;
   --yc-offline: 120 120 128;
   --yc-call-surface: 18 18 22;

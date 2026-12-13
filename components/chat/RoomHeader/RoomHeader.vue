@@ -1,6 +1,6 @@
 <template>
   <header class="yc-rh">
-    <y-chat-icon-button v-if="back" class="yc-rh__back" icon="yi yi-arrow-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
+    <y-chat-icon-button v-if="back" class="yc-rh__back" icon="yi yi-chevron-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
     <slot name="leading">
       <span v-if="kind === 'channel' || kind === 'private'" class="yc-rh__glyph" aria-hidden="true">
         <i v-if="kind === 'private'" class="yi yi-lock"></i>
@@ -77,7 +77,7 @@ defineEmits(['back', 'topic']);
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text));
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
   font-weight: 800;
   line-height: 24px;
 }
@@ -87,7 +87,7 @@ defineEmits(['back', 'topic']);
   border-radius: var(--yc-r-sm);
   padding: 0 6px;
   color: rgb(var(--yc-muted));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -144,12 +144,12 @@ defineEmits(['back', 'topic']);
   }
   .yc-rh__title {
     max-width: 100%;
-    font-size: 15px;
+    font-size: var(--yc-fs-md);
     line-height: 20px;
   }
   .yc-rh__topic {
     padding: 0 0;
-    font-size: 12px;
+    font-size: var(--yc-fs-xs);
     line-height: 16px;
   }
 }

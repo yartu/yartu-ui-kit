@@ -30,7 +30,7 @@ defineEmits(['command']);
   gap: 1px;
 }
 .yc-fmt .yc-btn {
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
 }
 .yc-fmt__sep {
   width: 1px;

@@ -41,7 +41,7 @@ const text = computed(() => props.label || (props.count === 1 ? chatT('reply1') 
   padding-block: 3px;
   padding-inline: 4px 8px;
   color: rgb(var(--yc-accent));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   font-weight: 700;
   transition: background-color var(--yc-dur), border-color var(--yc-dur);
 }
@@ -64,7 +64,7 @@ const text = computed(() => props.label || (props.count === 1 ? chatT('reply1') 
 }
 .yc-thread__go {
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   opacity: 0;
 }
 .yc-thread:hover .yc-thread__go {

@@ -52,7 +52,7 @@ defineEmits(['select', 'add']);
   gap: 8px;
   background: rgb(var(--yc-rail));
   padding-block: 12px;
-  color: #fff;
+  color: rgb(var(--yc-on-rail));
 }
 .yc-rail__top,
 .yc-rail__bottom {
@@ -96,7 +96,7 @@ defineEmits(['select', 'add']);
   inset-inline-start: -8px;
   width: 4px;
   border-radius: 0 4px 4px 0;
-  background: #fff;
+  background: rgb(var(--yc-on-rail));
 }
 [dir='rtl'] .yc-rail__item--active::before {
   border-radius: 4px 0 0 4px;
@@ -115,7 +115,7 @@ defineEmits(['select', 'add']);
   align-items: center;
   justify-content: center;
   background: rgb(var(--yc-rail));
-  color: #fff;
+  color: rgb(var(--yc-on-rail));
   font-size: 10px;
 }
 .yc-rail__add {
@@ -124,15 +124,15 @@ defineEmits(['select', 'add']);
   height: 40px;
   align-items: center;
   justify-content: center;
-  border: 1.5px dashed rgb(255 255 255 / 0.4);
+  border: 1.5px dashed rgb(var(--yc-on-rail) / 0.4);
   border-radius: 12px;
-  color: rgb(255 255 255 / 0.75);
-  font-size: 18px;
+  color: rgb(var(--yc-on-rail) / 0.75);
+  font-size: var(--yc-fs-xl);
   transition: all var(--yc-dur);
 }
 .yc-rail__add:hover {
-  border-color: #fff;
-  color: #fff;
-  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(var(--yc-on-rail));
+  color: rgb(var(--yc-on-rail));
+  background: rgb(var(--yc-on-rail) / 0.08);
 }
 </style>

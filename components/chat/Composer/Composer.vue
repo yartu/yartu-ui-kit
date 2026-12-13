@@ -69,7 +69,7 @@ defineEmits(['send']);
   overflow-y: auto;
   padding: 10px 14px 4px;
   color: rgb(var(--yc-text));
-  font-size: 15px;
+  font-size: var(--yc-fs-md);
   line-height: 22px;
 }
 .yc-comp__foot {

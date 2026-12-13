@@ -38,7 +38,7 @@ defineEmits(['cancel']);
   padding-block: 4px;
   padding-inline: 12px 6px;
   color: rgb(var(--yc-accent));
-  font-size: 15px;
+  font-size: var(--yc-fs-md);
 }
 .yc-strip--edit {
   background: rgb(var(--yc-mention) / 0.12);
@@ -52,7 +52,7 @@ defineEmits(['cancel']);
   line-height: 18px;
 }
 .yc-strip__title {
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-weight: 700;
 }
 .yc-strip__preview {
@@ -60,6 +60,6 @@ defineEmits(['cancel']);
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text-2));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
 }
 </style>

@@ -37,7 +37,7 @@ defineEmits(['jump']);
   padding: 0 14px;
   box-shadow: var(--yc-shadow-pop);
   color: #fff;
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   font-weight: 700;
 }
 [dir='rtl'] .yc-jump {

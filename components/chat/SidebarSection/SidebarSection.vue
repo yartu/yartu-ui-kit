@@ -62,7 +62,7 @@ const toggle = () => {
   border-radius: var(--yc-r-sm);
   padding-inline: 4px;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-align: start;
@@ -75,7 +75,7 @@ const toggle = () => {
   flex: 1;
 }
 .yc-section__chev {
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   transition: transform var(--yc-dur) var(--yc-ease);
 }
 .yc-section__chev--closed {

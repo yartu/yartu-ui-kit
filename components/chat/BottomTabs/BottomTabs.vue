@@ -50,7 +50,7 @@ defineEmits(['update:modelValue']);
   justify-content: center;
   gap: 2px;
   color: rgb(var(--yc-muted));
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
   font-weight: 700;
 }
 .yc-bt__tab--on {

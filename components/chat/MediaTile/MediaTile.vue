@@ -58,7 +58,7 @@ defineEmits(['open']);
   background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
   padding: 16px 10px 6px;
   color: #fff;
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   text-align: start;
 }
 </style>

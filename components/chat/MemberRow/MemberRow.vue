@@ -50,7 +50,7 @@ defineProps({
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 700;
   line-height: 20px;
 }
@@ -59,7 +59,7 @@ defineProps({
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-member__role {
   flex: none;
@@ -67,7 +67,7 @@ defineProps({
   background: rgb(var(--yc-accent) / 0.12);
   padding: 1px 8px;
   color: rgb(var(--yc-accent));
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
   font-weight: 700;
 }
 .yc-member__actions {

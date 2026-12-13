@@ -97,7 +97,7 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
 .yc-msg__hover-time {
   display: none;
   color: rgb(var(--yc-muted));
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
   line-height: 20px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -118,27 +118,27 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
 }
 .yc-msg__author {
   color: rgb(var(--yc-text));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   font-weight: 800;
 }
 .yc-msg__time {
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-variant-numeric: tabular-nums;
 }
 .yc-msg__pin {
   color: rgb(var(--yc-mention));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 .yc-msg__body {
   color: rgb(var(--yc-text));
-  font-size: 15px;
+  font-size: var(--yc-fs-md);
   line-height: 22px;
   overflow-wrap: anywhere;
 }
 .yc-msg__edited {
   color: rgb(var(--yc-muted));
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
 }
 .yc-msg__actions {
   position: absolute;
@@ -168,7 +168,7 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
 .yc-msg__status {
   align-self: flex-end;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
 }
 @media (max-width: 767px) {
   .yc-msg {

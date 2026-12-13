@@ -70,7 +70,7 @@ const onKey = (e) => {
   white-space: nowrap;
   padding-inline: 8px;
   color: rgb(var(--yc-muted));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   font-weight: 700;
   transition: color var(--yc-dur);
 }
@@ -98,7 +98,7 @@ const onKey = (e) => {
   border-radius: 9999px;
   background: rgb(var(--yc-hover-strong));
   padding: 0 6px;
-  font-size: 11px;
+  font-size: var(--yc-fs-2xs);
   line-height: 16px;
 }
 </style>

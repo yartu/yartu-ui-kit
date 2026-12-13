@@ -47,14 +47,14 @@ defineProps({
 .yc-empty__title {
   margin: 0;
   color: rgb(var(--yc-text));
-  font-size: 18px;
+  font-size: var(--yc-fs-xl);
   font-weight: 800;
 }
 .yc-empty__desc {
   max-width: 340px;
   margin: 0;
   color: rgb(var(--yc-muted));
-  font-size: 14px;
+  font-size: var(--yc-fs-base);
   line-height: 20px;
 }
 .yc-empty__actions {

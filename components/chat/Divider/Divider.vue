@@ -24,7 +24,7 @@ defineProps({
   gap: 12px;
   padding: 14px 20px 6px;
   color: rgb(var(--yc-muted));
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-weight: 700;
 }
 .yc-div__line {

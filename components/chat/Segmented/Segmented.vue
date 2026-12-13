@@ -61,7 +61,7 @@ const onKey = (e) => {
   border-radius: calc(var(--yc-r-md) - 2px);
   padding: 0 12px;
   color: rgb(var(--yc-text-2));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   font-weight: 700;
   transition: background-color var(--yc-dur), color var(--yc-dur);
 }

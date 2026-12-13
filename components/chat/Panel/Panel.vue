@@ -1,7 +1,7 @@
 <template>
   <section class="yc-panel" :class="{ 'yc-panel--back': back }" :aria-label="title">
     <header class="yc-panel__head">
-      <y-chat-icon-button v-if="back" class="yc-panel__back" icon="yi yi-arrow-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
+      <y-chat-icon-button v-if="back" class="yc-panel__back" icon="yi yi-chevron-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
       <h2 class="yc-panel__title" dir="auto">{{ title }}</h2>
       <slot name="actions"></slot>
       <y-chat-icon-button class="yc-panel__close" icon="yi yi-close" :label="chatT('close')" @click="$emit('close')" />
@@ -56,7 +56,7 @@ defineEmits(['close', 'back', 'update:modelValue']);
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgb(var(--yc-text));
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
   font-weight: 800;
 }
 .yc-panel__body {

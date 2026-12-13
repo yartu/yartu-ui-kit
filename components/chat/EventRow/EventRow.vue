@@ -44,7 +44,7 @@ const iconClass = computed(() => props.icon || defaults[props.variant] || defaul
   gap: var(--yc-gap);
   padding: 4px 20px;
   color: rgb(var(--yc-muted));
-  font-size: 13px;
+  font-size: var(--yc-fs-sm);
   line-height: 20px;
 }
 .yc-ev__icon {
@@ -53,7 +53,7 @@ const iconClass = computed(() => props.icon || defaults[props.variant] || defaul
   flex: none;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: var(--yc-fs-md);
 }
 .yc-ev__body {
   display: flex;
@@ -69,7 +69,7 @@ const iconClass = computed(() => props.icon || defaults[props.variant] || defaul
 }
 .yc-ev__time {
   flex: none;
-  font-size: 12px;
+  font-size: var(--yc-fs-xs);
   font-variant-numeric: tabular-nums;
 }
 .yc-ev--call .yc-ev__icon,

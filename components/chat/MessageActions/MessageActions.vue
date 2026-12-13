@@ -30,6 +30,6 @@ defineEmits(['action']);
   box-shadow: var(--yc-shadow-float);
 }
 .yc-ma__btn {
-  font-size: 16px;
+  font-size: var(--yc-fs-lg);
 }
 </style>
