@@ -37,7 +37,7 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
   background: rgb(var(--yc-call-surface));
   padding: 14px 16px;
   box-shadow: var(--yc-shadow-modal);
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
 }
 .yc-call__ring .yc-avatar__face {
   animation: yc-ring 1.6s infinite;
@@ -72,7 +72,7 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
   justify-content: center;
   border-radius: 9999px;
   background: rgb(var(--yc-call));
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-xl);
 }
 .yc-call__btn--decline {

@@ -34,7 +34,7 @@ const label = computed(() => chatT(props.tone === 'mention' ? 'mentions' : 'unre
   border-radius: 9999px;
   padding: 0 5px;
   background: rgb(var(--yc-accent-solid));
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-2xs);
   font-weight: 700;
   line-height: 1;

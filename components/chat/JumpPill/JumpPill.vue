@@ -36,7 +36,7 @@ defineEmits(['jump']);
   background: rgb(var(--yc-accent-solid));
   padding: 0 14px;
   box-shadow: var(--yc-shadow-pop);
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-sm);
   font-weight: 700;
 }

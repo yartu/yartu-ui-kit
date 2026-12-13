@@ -54,7 +54,7 @@ const faceStyle = computed(() => ({
   justify-content: center;
   overflow: hidden;
   border-radius: min(var(--yc-avatar-r), 28%);
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: calc(var(--yc-a) * 0.4);
   font-weight: 700;
   line-height: 1;

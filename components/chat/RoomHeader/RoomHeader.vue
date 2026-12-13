@@ -148,6 +148,7 @@ defineEmits(['back', 'topic']);
     line-height: 20px;
   }
   .yc-rh__topic {
+    max-width: 100%;
     padding: 0 0;
     font-size: var(--yc-fs-xs);
     line-height: 16px;

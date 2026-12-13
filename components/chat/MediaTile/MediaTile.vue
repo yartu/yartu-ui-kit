@@ -48,7 +48,7 @@ defineEmits(['open']);
   align-items: center;
   justify-content: center;
   background: rgb(0 0 0 / 0.18);
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: 28px;
 }
 .yc-media__cap {
@@ -57,7 +57,7 @@ defineEmits(['open']);
   inset-block-end: 0;
   background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
   padding: 16px 10px 6px;
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-xs);
   text-align: start;
 }

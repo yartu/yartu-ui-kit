@@ -92,7 +92,7 @@ defineEmits(['send']);
   justify-content: center;
   border-radius: var(--yc-r-md);
   background: rgb(var(--yc-accent-solid));
-  color: #fff;
+  color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-lg);
   transition: opacity var(--yc-dur), transform 90ms, background-color var(--yc-dur);
 }

@@ -41,6 +41,7 @@
   --yc-fs-lg: 16px;
   --yc-fs-xl: 18px;
   --yc-on-rail: 255 255 255;
+  --yc-on-accent: 255 255 255;
   --yc-avatar: 36px;
   --yc-row-py: 6px;
   --yc-gap: 12px;
@@ -57,8 +58,8 @@
 .dark {
   --yc-rail: 12 12 15;
   --yc-rail-hover: 255 255 255;
-  --yc-side: 36 36 41;
-  --yc-side-hover: 46 46 52;
+  --yc-side: 41 41 47;
+  --yc-side-hover: 50 50 57;
   --yc-side-active: 92 131 255;
   --yc-accent-solid: 58 94 224;
   --yc-raised: 36 36 41;
