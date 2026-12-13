@@ -4,7 +4,7 @@
     <div class="yc-meet__text">
       <span class="yc-meet__title" dir="auto">{{ title }}</span>
       <span class="yc-meet__meta">
-        <span class="yc-meet__state">{{ stateLabel }}</span>
+        <span v-if="stateLabel" class="yc-meet__state">{{ stateLabel }}</span>
         <span v-if="meta">{{ meta }}</span>
       </span>
       <slot></slot>
@@ -23,10 +23,13 @@ import { chatT } from '../utils';
 
 const props = defineProps({
   title: { type: String, required: true },
-  state: { type: String, default: 'live' },
+  state: { type: String, default: '' },
   meta: { type: String, default: '' },
 });
-const stateLabel = computed(() => chatT({ live: 'meetingLive', ended: 'meetingEnded', scheduled: 'meetingScheduled' }[props.state] || 'meetingLive'));
+const stateLabel = computed(() => {
+  const key = { live: 'meetingLive', ended: 'meetingEnded', scheduled: 'meetingScheduled' }[props.state];
+  return key ? chatT(key) : '';
+});
 </script>
 
 <style>

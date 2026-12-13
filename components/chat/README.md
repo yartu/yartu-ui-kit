@@ -28,7 +28,11 @@ Try it: `npm run playground`, then open `http://localhost:5173/?view=app` (`view
 
 ## Primitives
 
-`y-chat-avatar` (rounded square, presence dot), `y-chat-presence`, `y-chat-badge`, `y-chat-icon-button` (32px, 44px on coarse pointers).
+`y-chat-avatar` (rounded square, presence dot), `y-chat-presence`, `y-chat-badge`, `y-chat-icon-button` (32px, 44px on coarse pointers), `y-chat-search-field`.
+
+## Settings
+
+`y-chat-setting-row` (title, description, control slot) and `y-chat-segmented` (radiogroup, `v-model`, `options=[{value,label}]`), e.g. for a four-way notification routing choice.
 
 ## Calls (for the call UI phase)
 

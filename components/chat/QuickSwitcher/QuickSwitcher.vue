@@ -32,7 +32,7 @@
             @mousemove="cursor = i"
             @click="choose(it)"
           >
-            <y-chat-avatar :name="it.name" :src="it.avatarSrc" :status="it.status" size="sm" />
+            <slot name="avatar" :item="it"><y-chat-avatar :name="it.name" :src="it.avatarSrc" :status="it.status" size="sm" /></slot>
             <span class="yc-qs__name" dir="auto">{{ it.name }}</span>
             <span v-if="it.hint" class="yc-qs__hint">{{ it.hint }}</span>
             <y-chat-badge :count="it.unread || 0" />

@@ -9,9 +9,9 @@
       <y-chat-avatar v-else :name="title" :src="avatarSrc" :status="status" size="sm" />
     </slot>
     <div class="yc-rh__titles">
-      <h2 class="yc-rh__title" dir="auto">{{ title }}</h2>
+      <slot name="title"><h2 class="yc-rh__title" dir="auto">{{ title }}</h2></slot>
       <slot name="title-extra"></slot>
-      <button v-if="topic" type="button" class="yc-rh__topic yc-focus" :title="topic" dir="auto" @click="$emit('topic')">{{ topic }}</button>
+      <slot name="topic"><button v-if="topic" type="button" class="yc-rh__topic yc-focus" :title="topic" dir="auto" @click="$emit('topic')">{{ topic }}</button></slot>
     </div>
     <div class="yc-rh__end">
       <div v-if="$slots.members" class="yc-rh__members"><slot name="members"></slot></div>

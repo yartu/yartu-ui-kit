@@ -5,6 +5,7 @@
     :role="role"
     :tabindex="tabindex"
     :aria-current="active ? 'true' : undefined"
+    @click="$emit('click', $event)"
     @keydown.enter.self.prevent="$emit('click', $event)"
     @keydown.space.self.prevent="$emit('click', $event)"
   >
@@ -12,7 +13,9 @@
       <i v-if="kind === 'private'" class="yi yi-lock"></i>
       <span v-else>#</span>
     </span>
-    <y-chat-avatar v-else :name="name" :src="avatarSrc" :seed="seed || name" :size="rich ? 'md' : 'sm'" :status="status" :icon="icon" style="--yc-ring: var(--yc-side)" />
+    <slot v-else name="avatar" :rich="rich">
+      <y-chat-avatar :name="name" :src="avatarSrc" :seed="seed || name" :size="rich ? 'md' : 'sm'" :status="status" :icon="icon" />
+    </slot>
     <span class="yc-room__body">
       <span class="yc-room__line">
         <span class="yc-room__name" dir="auto">{{ name }}</span>
@@ -25,12 +28,14 @@
         <y-chat-badge :count="mentions" tone="mention" />
         <y-chat-badge v-if="!mentions" :count="unread" :tone="muted ? 'muted' : 'accent'" />
       </span>
+      <slot name="below"></slot>
     </span>
     <span v-if="!rich" class="yc-room__tail">
       <y-chat-badge :count="mentions" tone="mention" />
       <y-chat-badge v-if="!mentions" :count="unread" :tone="muted ? 'muted' : 'accent'" />
     </span>
     <span class="yc-room__actions"><slot name="actions"></slot></span>
+    <slot></slot>
   </div>
 </template>
 
@@ -58,10 +63,12 @@ const props = defineProps({
   active: { type: Boolean, default: false },
   muted: { type: Boolean, default: false },
   role: { type: String, default: 'button' },
+  variant: { type: String, default: 'auto' },
+  hasAvatar: { type: Boolean, default: false },
 });
 defineEmits(['click']);
-const rich = computed(() => !!props.preview || !!props.time);
-const glyph = computed(() => ['channel', 'private'].includes(props.kind) && !props.avatarSrc && !props.icon);
+const rich = computed(() => (props.variant === 'auto' ? !!props.preview || !!props.time : props.variant === 'rich'));
+const glyph = computed(() => ['channel', 'private'].includes(props.kind) && !props.avatarSrc && !props.icon && !props.hasAvatar);
 const tabindex = computed(() => (props.role === 'option' && !props.active ? -1 : 0));
 const mutedLabel = computed(() => chatT('muted'));
 </script>

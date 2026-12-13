@@ -1,7 +1,7 @@
 <template>
-  <button type="button" class="yc-thread yc-focus" @click="$emit('open')">
+  <button type="button" class="yc-thread yc-focus" @click="$emit('open', $event)">
     <span class="yc-thread__stack">
-      <y-chat-avatar v-for="(p, i) in participants.slice(0, 3)" :key="i" :name="p.name" :src="p.src" :seed="p.seed || p.name" size="xs" />
+      <slot name="avatars"><y-chat-avatar v-for="(p, i) in participants.slice(0, 3)" :key="i" :name="p.name" :src="p.src" :seed="p.seed || p.name" size="xs" /></slot>
     </span>
     <span class="yc-thread__count">{{ label }}</span>
     <span v-if="last" class="yc-thread__last">{{ last }}</span>

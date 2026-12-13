@@ -25,6 +25,9 @@ import YChatQuickSwitcher from './QuickSwitcher';
 import YChatReactionBar from './ReactionBar';
 import YChatRoomHeader from './RoomHeader';
 import YChatRoomItem from './RoomItem';
+import YChatSearchField from './SearchField';
+import YChatSegmented from './Segmented';
+import YChatSettingRow from './SettingRow';
 import YChatSidebar from './Sidebar';
 import YChatSidebarSection from './SidebarSection';
 import YChatThreadChip from './ThreadChip';
@@ -59,6 +62,9 @@ export {
   YChatReactionBar,
   YChatRoomHeader,
   YChatRoomItem,
+  YChatSearchField,
+  YChatSegmented,
+  YChatSettingRow,
   YChatSidebar,
   YChatSidebarSection,
   YChatThreadChip,

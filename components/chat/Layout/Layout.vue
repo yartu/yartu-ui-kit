@@ -1,5 +1,5 @@
 <template>
-  <div class="yc-root yc-layout" :class="{ 'yc-layout--room': stage === 'room', 'yc-layout--panel': panelOpen }" :data-yc-density="density">
+  <div class="yc-root yc-layout" :class="{ 'yc-layout--room': stage === 'room', 'yc-layout--panel': panelOpen, 'yc-layout--collapsed': collapsed }" :data-yc-density="density">
     <div v-if="$slots.rail && showRail" class="yc-layout__rail"><slot name="rail"></slot></div>
     <div class="yc-layout__side" :inert="collapsed || undefined"><slot name="sidebar"></slot></div>
     <main class="yc-layout__main"><slot></slot></main>
@@ -79,6 +79,11 @@ defineProps({
   }
   .yc-layout__side {
     width: var(--yc-side-w);
+    overflow: hidden;
+    transition: width 240ms var(--yc-ease);
+  }
+  .yc-layout--collapsed .yc-layout__side {
+    width: 0;
   }
   .yc-layout--room .yc-layout__side {
     display: flex;

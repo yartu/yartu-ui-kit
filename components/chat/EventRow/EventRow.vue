@@ -1,5 +1,5 @@
 <template>
-  <div class="yc-ev" :class="`yc-ev--${variant}`" role="listitem">
+  <div class="yc-ev" :class="`yc-ev--${variant}`">
     <span class="yc-ev__icon" aria-hidden="true"><i :class="iconClass"></i></span>
     <div class="yc-ev__body">
       <span class="yc-ev__text"><slot></slot></span>

@@ -1,6 +1,6 @@
 <template>
   <div class="yc-member">
-    <y-chat-avatar :name="name" :src="avatarSrc" :status="status" />
+    <slot name="avatar"><y-chat-avatar :name="name" :src="avatarSrc" :status="status" /></slot>
     <span class="yc-member__text">
       <span class="yc-member__name" dir="auto">{{ name }}</span>
       <span v-if="subtitle" class="yc-member__sub" dir="auto">{{ subtitle }}</span>

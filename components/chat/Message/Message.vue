@@ -1,7 +1,7 @@
 <template>
   <article
     class="yc-msg"
-    :class="{ 'yc-msg--cont': continuation, 'yc-msg--mention': mention, 'yc-msg--pinned': pinned, 'yc-msg--selected': selected, 'yc-msg--pending': pending }"
+    :class="{ 'yc-msg--cont': continuation, 'yc-msg--mention': mention, 'yc-msg--pinned': pinned, 'yc-msg--selected': selected, 'yc-msg--pending': pending, 'yc-msg--actions-in': actionsInside }"
     :aria-label="authorLabel"
   >
     <div class="yc-msg__gutter">
@@ -50,6 +50,7 @@ const props = defineProps({
   pinned: { type: Boolean, default: false },
   selected: { type: Boolean, default: false },
   pending: { type: Boolean, default: false },
+  actionsInside: { type: Boolean, default: false },
 });
 const authorLabel = computed(() => (props.continuation ? undefined : `${props.author} ${props.time}`));
 const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
@@ -155,6 +156,14 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
   pointer-events: auto;
   transform: none;
 }
+.yc-msg--actions-in .yc-msg__actions {
+  inset-block-start: 2px;
+}
+.yc-msg__actions:has(.yc-ma--pin) {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
 .yc-msg__status {
   align-self: flex-end;
   color: rgb(var(--yc-muted));
@@ -165,7 +174,9 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
     padding-inline: 12px;
   }
   .yc-msg__actions {
-    display: none;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
   }
 }
 @media (pointer: coarse) {
