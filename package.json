@@ -15,7 +15,9 @@
   "scripts": {
     "build": "vite build",
     "build:watch": "vite build --watch",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
+    "playground": "vite --config playground/vite.config.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.20",

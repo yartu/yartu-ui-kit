@@ -24,6 +24,10 @@ And Enjoy!
 
 Go to link for full documentation. https://yartu.github.io/docs-ui-kit/
 
+## Chat kit
+
+`components/chat/` holds the `y-chat-*` components used by Yartu Chat. See `components/chat/README.md`; run `npm run playground` to preview, `npm test` for checks.
+
 ## Project uses yartu-ui-kit
 
 * Yartu v2

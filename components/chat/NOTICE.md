@@ -1,0 +1,1 @@
+The chat components are original work. Layout ideas (rail, sectioned sidebar, flat grouped messages, tabbed right panel) are common to many messaging apps; no third-party code, CSS, icons, palettes or brand assets were copied.

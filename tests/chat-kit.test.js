@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const chatDir = join(root, 'components/chat');
+const dirs = readdirSync(chatDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+
+test('every chat component has an SFC and an index.js', () => {
+  for (const d of dirs) {
+    assert.ok(existsSync(join(chatDir, d, `${d}.vue`)), `${d}.vue`);
+    assert.ok(existsSync(join(chatDir, d, 'index.js')), `${d}/index.js`);
+  }
+});
+
+test('component names are unique and y-chat- prefixed', () => {
+  const names = dirs.map((d) => readFileSync(join(chatDir, d, `${d}.vue`), 'utf8').match(/name: '([^']+)'/)?.[1]);
+  for (const n of names) assert.match(n, /^y-chat-[a-z-]+$/);
+  assert.equal(new Set(names).size, names.length);
+});
+
+test('chat index exports every component', () => {
+  const idx = readFileSync(join(chatDir, 'index.js'), 'utf8');
+  for (const d of dirs) assert.ok(idx.includes(`YChat${d}`), d);
+  assert.ok(readFileSync(join(root, 'components/index.js'), 'utf8').includes("export * from './chat'"));
+});
+
+test('Chat locale keys match across en/tr/de/ar', async () => {
+  const load = async (l) => (await import(join(root, 'locales', `${l}.js`))).default.Chat;
+  const en = Object.keys(await load('en')).sort();
+  for (const l of ['tr', 'de', 'ar']) assert.deepEqual(Object.keys(await load(l)).sort(), en, l);
+});
+
+test('chat keys used by components exist in en', async () => {
+  const en = (await import(join(root, 'locales/en.js'))).default.Chat;
+  const used = new Set();
+  for (const d of dirs) {
+    const src = readFileSync(join(chatDir, d, `${d}.vue`), 'utf8');
+    for (const m of src.matchAll(/chatT\('([A-Za-z0-9]+)'/g)) used.add(m[1]);
+  }
+  for (const k of used) assert.ok(k in en, k);
+});

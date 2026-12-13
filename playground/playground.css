@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Manrope;
+  src: url('../assets/fonts/Manrope/Manrope-VariableFont_wght.ttf');
+  font-weight: 200 800;
+}
+body {
+  margin: 0;
+  font-family: Manrope, sans-serif;
+}
+.pg-shell {
+  height: 100vh;
+}
+.pg-gallery {
+  display: grid;
+  gap: 24px;
+  padding: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+.pg-card {
+  border: 1px solid rgb(var(--y-border));
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(var(--yc-canvas));
+  color: rgb(var(--yc-text));
+}
+.pg-card > h3 {
+  margin: 0;
+  padding: 8px 14px;
+  font-size: 12px;
+  background: rgb(var(--yc-side));
+  border-bottom: 1px solid rgb(var(--y-border));
+}
+.pg-card > div {
+  padding: 12px 0;
+}
