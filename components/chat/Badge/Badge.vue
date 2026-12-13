@@ -19,7 +19,7 @@ const props = defineProps({
   max: { type: Number, default: 99 },
   dot: { type: Boolean, default: false },
 });
-const text = computed(() => (props.count > props.max ? `${props.max}+` : String(props.count)));
+const text = computed(() => `${props.tone === 'mention' ? '@' : ''}${props.count > props.max ? `${props.max}+` : props.count}`);
 const label = computed(() => chatT(props.tone === 'mention' ? 'mentions' : 'unread', { count: props.count }));
 </script>
 

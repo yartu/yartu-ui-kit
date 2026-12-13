@@ -2,10 +2,10 @@
   <div class="yc-strip" :class="`yc-strip--${mode}`">
     <i :class="mode === 'edit' ? 'yi yi-rename' : 'yi yi-reply rtl:-scale-x-100'" aria-hidden="true"></i>
     <div class="yc-strip__text">
-      <span class="yc-strip__title">{{ mode === 'edit' ? chatT('editing') : chatT('replyingTo', { name }) }}</span>
+      <span class="yc-strip__title">{{ title || (mode === 'edit' ? chatT('editing') : chatT('replyingTo', { name })) }}</span>
       <span v-if="preview" class="yc-strip__preview" dir="auto">{{ preview }}</span>
     </div>
-    <y-chat-icon-button icon="yi yi-close" :label="chatT('cancel')" @click="$emit('cancel')" />
+    <y-chat-icon-button icon="yi yi-close" :label="cancelLabel || chatT('cancel')" @click="$emit('cancel')" />
   </div>
 </template>
 
@@ -21,6 +21,8 @@ defineProps({
   mode: { type: String, default: 'reply' },
   name: { type: String, default: '' },
   preview: { type: String, default: '' },
+  title: { type: String, default: '' },
+  cancelLabel: { type: String, default: '' },
 });
 defineEmits(['cancel']);
 </script>
