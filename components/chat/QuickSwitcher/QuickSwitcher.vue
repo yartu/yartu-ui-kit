@@ -1,6 +1,6 @@
 <template>
   <transition name="yc-fade">
-    <div v-if="open" class="yc-qs" @mousedown.self="$emit('close')" @keydown.esc.stop="$emit('close')">
+    <div v-if="open" class="yc-qs" @mousedown.self="$emit('close')" @keydown.esc.stop="$emit('close')" @keydown.tab="trap">
       <div class="yc-qs__box yc-pop yc-enter" role="dialog" aria-modal="true" :aria-label="chatT('switcher')">
         <div class="yc-qs__input">
           <i class="yi yi-search" aria-hidden="true"></i>
@@ -16,7 +16,7 @@
             autocomplete="off"
             @keydown.down.prevent="move(1)"
             @keydown.up.prevent="move(-1)"
-            @keydown.enter.prevent="choose(items[cursor])"
+            @keydown.enter.prevent="!$event.isComposing && choose(items[cursor])"
           />
           <kbd class="yc-qs__kbd">Esc</kbd>
         </div>
@@ -64,12 +64,25 @@ const input = ref(null);
 const query = ref('');
 const cursor = ref(0);
 const items = computed(() => props.results);
+watch(items, (v) => {
+  if (cursor.value >= v.length) cursor.value = Math.max(0, v.length - 1);
+});
 watch(query, (q) => {
   cursor.value = 0;
   emit('search', q);
 });
+let opener = null;
+const trap = (e) => {
+  e.preventDefault();
+  input.value?.focus();
+};
 watch(() => props.open, (v) => {
-  if (!v) return;
+  if (!v) {
+    opener?.focus?.();
+    opener = null;
+    return;
+  }
+  opener = document.activeElement;
   query.value = '';
   cursor.value = 0;
   nextTick(() => input.value?.focus());

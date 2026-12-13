@@ -91,7 +91,7 @@ defineEmits(['send']);
   align-items: center;
   justify-content: center;
   border-radius: var(--yc-r-md);
-  background: rgb(var(--yc-accent));
+  background: rgb(var(--yc-accent-solid));
   color: #fff;
   font-size: 17px;
   transition: opacity var(--yc-dur), transform 90ms, background-color var(--yc-dur);
@@ -102,7 +102,7 @@ defineEmits(['send']);
   cursor: not-allowed;
 }
 .yc-comp__send:hover:not(:disabled) {
-  background: rgb(var(--y-hover-blue));
+  filter: brightness(0.9);
 }
 .yc-comp__send:active:not(:disabled) {
   transform: scale(0.94);

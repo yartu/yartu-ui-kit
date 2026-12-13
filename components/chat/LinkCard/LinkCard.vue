@@ -1,5 +1,5 @@
 <template>
-  <a class="yc-link yc-focus" :href="href" target="_blank" rel="noopener noreferrer nofollow">
+  <a class="yc-link yc-focus" :href="safeHref" target="_blank" rel="noopener noreferrer nofollow">
     <img v-if="image" :src="image" alt="" class="yc-link__img" loading="lazy" />
     <span class="yc-link__text">
       <span class="yc-link__site">{{ site }}</span>
@@ -14,13 +14,16 @@ export default { name: 'y-chat-link-card' };
 </script>
 
 <script setup>
-defineProps({
+import { computed } from 'vue';
+
+const props = defineProps({
   href: { type: String, required: true },
   title: { type: String, default: '' },
   description: { type: String, default: '' },
   site: { type: String, default: '' },
   image: { type: String, default: '' },
 });
+const safeHref = computed(() => (/^(https?:|mailto:)/i.test(props.href.trim()) ? props.href : '#'));
 </script>
 
 <style>

@@ -37,8 +37,9 @@ const onKey = (e) => {
   const rtl = getComputedStyle(e.currentTarget).direction === 'rtl';
   const step = rtl && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') ? -dir : dir;
   const enabled = props.options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
+  if (!enabled.length) return;
   const cur = enabled.indexOf(props.options.findIndex((o) => o.value === props.modelValue));
-  const next = enabled[(cur + step + enabled.length) % enabled.length];
+  const next = cur < 0 ? enabled[step < 0 ? enabled.length - 1 : 0] : enabled[(cur + step + enabled.length) % enabled.length];
   e.preventDefault();
   emit('update:modelValue', props.options[next].value);
   nextTick(() => btns.value[next]?.focus());

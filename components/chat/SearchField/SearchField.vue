@@ -62,6 +62,9 @@ defineExpose({ focus: () => el.value?.focus() });
   font-size: 14px;
   outline: none;
 }
+.yc-search .yc-search__input:focus-visible {
+  outline: none;
+}
 .yc-search__input::-webkit-search-cancel-button {
   display: none;
 }

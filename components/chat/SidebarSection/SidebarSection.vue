@@ -94,6 +94,9 @@ const toggle = () => {
   opacity: 1;
 }
 @media (pointer: coarse) {
+  .yc-section__toggle {
+    min-height: 44px;
+  }
   .yc-section__actions {
     opacity: 1;
   }

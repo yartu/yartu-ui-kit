@@ -33,7 +33,7 @@ defineEmits(['jump']);
   gap: 6px;
   transform: translateX(-50%);
   border-radius: 9999px;
-  background: rgb(var(--yc-accent));
+  background: rgb(var(--yc-accent-solid));
   padding: 0 14px;
   box-shadow: var(--yc-shadow-pop);
   color: #fff;
@@ -44,6 +44,6 @@ defineEmits(['jump']);
   transform: translateX(50%);
 }
 .yc-jump:hover {
-  background: rgb(var(--y-hover-blue));
+  filter: brightness(0.9);
 }
 </style>

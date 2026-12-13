@@ -1,6 +1,6 @@
 <template>
   <div class="yc-strip" :class="`yc-strip--${mode}`">
-    <i :class="mode === 'edit' ? 'yi yi-rename' : 'yi yi-reply'" aria-hidden="true"></i>
+    <i :class="mode === 'edit' ? 'yi yi-rename' : 'yi yi-reply rtl:-scale-x-100'" aria-hidden="true"></i>
     <div class="yc-strip__text">
       <span class="yc-strip__title">{{ mode === 'edit' ? chatT('editing') : chatT('replyingTo', { name }) }}</span>
       <span v-if="preview" class="yc-strip__preview" dir="auto">{{ preview }}</span>
@@ -33,7 +33,8 @@ defineEmits(['cancel']);
   border-bottom: 1px solid rgb(var(--yc-line));
   border-radius: var(--yc-r-lg) var(--yc-r-lg) 0 0;
   background: rgb(var(--yc-accent) / 0.07);
-  padding: 4px 6px 4px 12px;
+  padding-block: 4px;
+  padding-inline: 12px 6px;
   color: rgb(var(--yc-accent));
   font-size: 15px;
 }

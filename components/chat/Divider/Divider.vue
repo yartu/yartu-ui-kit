@@ -22,7 +22,7 @@ defineProps({
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 14px 20px 6px;
+  padding: 14px 20px 6px;
   color: rgb(var(--yc-muted));
   font-size: 12px;
   font-weight: 700;

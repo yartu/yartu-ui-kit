@@ -3,7 +3,7 @@
     <span class="yc-thread__stack">
       <slot name="avatars"><y-chat-avatar v-for="(p, i) in participants.slice(0, 3)" :key="i" :name="p.name" :src="p.src" :seed="p.seed || p.name" size="xs" /></slot>
     </span>
-    <span class="yc-thread__count">{{ label }}</span>
+    <span class="yc-thread__count">{{ text }}</span>
     <span v-if="last" class="yc-thread__last">{{ last }}</span>
     <i class="yi yi-chevron-right yc-thread__go rtl:-scale-x-100" aria-hidden="true"></i>
   </button>
@@ -22,9 +22,10 @@ const props = defineProps({
   count: { type: Number, default: 1 },
   participants: { type: Array, default: () => [] },
   last: { type: String, default: '' },
+  label: { type: String, default: '' },
 });
 defineEmits(['open']);
-const label = computed(() => (props.count === 1 ? chatT('reply1') : chatT('replies', { count: props.count })));
+const text = computed(() => props.label || (props.count === 1 ? chatT('reply1') : chatT('replies', { count: props.count })));
 </script>
 
 <style>
@@ -37,7 +38,8 @@ const label = computed(() => (props.count === 1 ? chatT('reply1') : chatT('repli
   margin-top: 6px;
   border: 1px solid transparent;
   border-radius: var(--yc-r-md);
-  padding: 3px 8px 3px 4px;
+  padding-block: 3px;
+  padding-inline: 4px 8px;
   color: rgb(var(--yc-accent));
   font-size: 13px;
   font-weight: 700;

@@ -26,13 +26,13 @@
       <span v-if="rich" class="yc-room__line">
         <span class="yc-room__preview" dir="auto">{{ preview }}</span>
         <y-chat-badge :count="mentions" tone="mention" />
-        <y-chat-badge v-if="!mentions" :count="unread" :tone="muted ? 'muted' : 'accent'" />
+        <y-chat-badge :count="unread" :tone="muted ? 'muted' : 'accent'" />
       </span>
       <slot name="below"></slot>
     </span>
     <span v-if="!rich" class="yc-room__tail">
       <y-chat-badge :count="mentions" tone="mention" />
-      <y-chat-badge v-if="!mentions" :count="unread" :tone="muted ? 'muted' : 'accent'" />
+      <y-chat-badge :count="unread" :tone="muted ? 'muted' : 'accent'" />
     </span>
     <span class="yc-room__actions"><slot name="actions"></slot></span>
     <slot></slot>

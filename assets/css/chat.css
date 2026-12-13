@@ -13,6 +13,7 @@
   --yc-text-2: var(--y-black-2);
   --yc-muted: 98 108 134;
   --yc-accent: var(--y-blue);
+  --yc-accent-solid: 54 99 242;
   --yc-mention: var(--y-yellow);
   --yc-danger: var(--y-red-3);
   --yc-online: var(--y-green);
@@ -51,6 +52,7 @@
   --yc-side: 30 30 34;
   --yc-side-hover: 40 40 46;
   --yc-side-active: 92 131 255;
+  --yc-accent-solid: 58 94 224;
   --yc-raised: 36 36 41;
   --yc-hover: 31 31 36;
   --yc-hover-strong: 44 44 50;
@@ -115,7 +117,6 @@
 .yc-root :is(button, a, [role='option'], [role='tab'], [role='menuitem'], [tabindex='0']):focus-visible {
   outline: 2px solid rgb(var(--yc-accent));
   outline-offset: -2px;
-  border-radius: var(--yc-r-md);
 }
 
 .yc-scroll {

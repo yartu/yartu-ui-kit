@@ -1,5 +1,5 @@
 <template>
-  <div class="yc-ptabs" role="tablist" :aria-label="chatT('tabs')" @keydown="onKey">
+  <div class="yc-ptabs" role="tablist" :aria-label="label || chatT('tabs')" @keydown="onKey">
     <button
       v-for="t in tabs"
       :id="`yc-tab-${t.id}`"
@@ -15,7 +15,7 @@
       @click="$emit('update:modelValue', t.id)"
     >
       <span>{{ t.label }}</span>
-      <span v-if="t.count" class="yc-ptabs__count">{{ t.count }}</span>
+      <span v-if="t.count" class="yc-ptabs__count" :role="t.countLabel ? 'img' : undefined" :aria-label="t.countLabel"><span :aria-hidden="t.countLabel ? 'true' : undefined">{{ t.count > 99 ? '99+' : t.count }}</span></span>
     </button>
   </div>
 </template>
@@ -31,6 +31,7 @@ import { chatT } from '../utils';
 const props = defineProps({
   tabs: { type: Array, default: () => [] },
   modelValue: { type: String, default: '' },
+  label: { type: String, default: '' },
 });
 const emit = defineEmits(['update:modelValue']);
 const btns = ref([]);
@@ -87,6 +88,11 @@ const onKey = (e) => {
   height: 2px;
   border-radius: 2px 2px 0 0;
   background: rgb(var(--yc-accent));
+}
+@media (pointer: coarse) {
+  .yc-ptabs__tab {
+    min-height: 44px;
+  }
 }
 .yc-ptabs__count {
   border-radius: 9999px;

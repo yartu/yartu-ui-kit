@@ -9,14 +9,14 @@ export const seedIndex = (seed = '') => {
 };
 
 export const seedColors = [
-  'var(--y-blue)',
-  'var(--y-violet)',
-  'var(--y-teal)',
-  'var(--y-orange)',
-  'var(--y-pink)',
-  'var(--y-ocean)',
-  'var(--y-indigo)',
-  'var(--y-keppel)',
+  '54 99 242',
+  '124 77 230',
+  '15 118 110',
+  '194 85 14',
+  '197 49 120',
+  '3 105 161',
+  '88 91 214',
+  '11 110 86',
 ];
 
 export const initialsOf = (name = '') => {

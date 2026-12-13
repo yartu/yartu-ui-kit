@@ -1,17 +1,17 @@
 <template>
-  <aside class="yc-panel" :class="{ 'yc-panel--back': back }" :aria-label="title">
+  <section class="yc-panel" :class="{ 'yc-panel--back': back }" :aria-label="title">
     <header class="yc-panel__head">
       <y-chat-icon-button v-if="back" class="yc-panel__back" icon="yi yi-arrow-left rtl:-scale-x-100" :label="chatT('back')" @click="$emit('back')" />
       <h2 class="yc-panel__title" dir="auto">{{ title }}</h2>
       <slot name="actions"></slot>
       <y-chat-icon-button class="yc-panel__close" icon="yi yi-close" :label="chatT('close')" @click="$emit('close')" />
     </header>
-    <y-chat-panel-tabs v-if="tabs.length" :tabs="tabs" :model-value="modelValue" @update:model-value="(v) => $emit('update:modelValue', v)" />
+    <y-chat-panel-tabs v-if="tabs.length" :tabs="tabs" :label="tabsLabel" :model-value="modelValue" @update:model-value="(v) => $emit('update:modelValue', v)" />
     <div :id="modelValue ? `yc-tabpanel-${modelValue}` : undefined" class="yc-panel__body yc-scroll" :role="tabs.length ? 'tabpanel' : undefined" :aria-labelledby="modelValue ? `yc-tab-${modelValue}` : undefined">
       <slot></slot>
     </div>
     <footer v-if="$slots.footer" class="yc-panel__foot"><slot name="footer"></slot></footer>
-  </aside>
+  </section>
 </template>
 
 <script>
@@ -28,6 +28,7 @@ defineProps({
   tabs: { type: Array, default: () => [] },
   modelValue: { type: String, default: '' },
   back: { type: Boolean, default: false },
+  tabsLabel: { type: String, default: '' },
 });
 defineEmits(['close', 'back', 'update:modelValue']);
 </script>

@@ -62,11 +62,12 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
   display: flex;
   gap: var(--yc-gap);
   padding: var(--yc-row-py) 20px;
-  margin-top: 8px;
+  border-top: 8px solid transparent;
+  background-clip: padding-box;
   transition: background-color var(--yc-dur);
 }
 .yc-msg--cont {
-  margin-top: 0;
+  border-top-width: 0;
 }
 .yc-msg:hover,
 .yc-msg:focus-within,
@@ -141,7 +142,7 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
 }
 .yc-msg__actions {
   position: absolute;
-  inset-block-start: -16px;
+  inset-block-start: -8px;
   inset-inline-end: 20px;
   z-index: 2;
   opacity: 0;

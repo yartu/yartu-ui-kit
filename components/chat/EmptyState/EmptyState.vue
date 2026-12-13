@@ -10,7 +10,7 @@
       <rect x="86" y="62" width="36" height="6" rx="3" fill="rgb(var(--yc-muted) / 0.6)" />
       <rect x="86" y="74" width="24" height="6" rx="3" fill="rgb(var(--yc-muted) / 0.35)" />
     </svg>
-    <h3 class="yc-empty__title">{{ title }}</h3>
+    <component :is="`h${level}`" class="yc-empty__title">{{ title }}</component>
     <p v-if="description" class="yc-empty__desc">{{ description }}</p>
     <div class="yc-empty__actions"><slot></slot></div>
   </div>
@@ -24,6 +24,7 @@ export default { name: 'y-chat-empty-state' };
 defineProps({
   title: { type: String, required: true },
   description: { type: String, default: '' },
+  level: { type: Number, default: 2 },
 });
 </script>
 
