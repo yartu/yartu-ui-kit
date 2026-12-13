@@ -129,3 +129,5 @@ export {
   NavigationDrawerItem,
   Mention,
 };
+
+export * from './chat';

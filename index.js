@@ -1,4 +1,5 @@
 import './assets/css/tailwind-input.css';
+import './assets/css/chat.css';
 import * as allComponents from './components';
 
 import { setOptions, setVueInstance } from './utils/config';
