@@ -121,7 +121,7 @@ const mutedLabel = computed(() => chatT('muted'));
   align-items: center;
   justify-content: center;
   color: rgb(var(--yc-muted));
-  font-size: 17px;
+  font-size: var(--yc-fs-lg);
   font-weight: 600;
 }
 .yc-room--active .yc-room__glyph {

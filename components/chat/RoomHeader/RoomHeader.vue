@@ -59,7 +59,7 @@ defineEmits(['back', 'topic']);
   align-items: center;
   justify-content: center;
   color: rgb(var(--yc-muted));
-  font-size: 20px;
+  font-size: var(--yc-fs-xl);
   font-weight: 600;
 }
 .yc-rh__titles {

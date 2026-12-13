@@ -73,7 +73,7 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
   border-radius: 9999px;
   background: rgb(var(--yc-call));
   color: #fff;
-  font-size: 20px;
+  font-size: var(--yc-fs-xl);
 }
 .yc-call__btn--decline {
   background: rgb(var(--yc-call-decline));

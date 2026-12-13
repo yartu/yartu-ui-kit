@@ -58,7 +58,7 @@ const stateLabel = computed(() => {
   border-radius: var(--yc-r-md);
   background: rgb(var(--yc-accent) / 0.12);
   color: rgb(var(--yc-accent));
-  font-size: 20px;
+  font-size: var(--yc-fs-xl);
 }
 .yc-meet--live .yc-meet__icon {
   background: rgb(var(--yc-call) / 0.18);

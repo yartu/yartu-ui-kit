@@ -93,7 +93,7 @@ defineEmits(['send']);
   border-radius: var(--yc-r-md);
   background: rgb(var(--yc-accent-solid));
   color: #fff;
-  font-size: 17px;
+  font-size: var(--yc-fs-lg);
   transition: opacity var(--yc-dur), transform 90ms, background-color var(--yc-dur);
 }
 .yc-comp__send:disabled {
