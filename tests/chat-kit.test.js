@@ -151,3 +151,9 @@ test('minimize glyph is a picture-in-picture shape and mini keeps a name floor',
   assert.match(mini, /min-width:\s*4\.5rem/);
   assert.match(mini, /width:\s*min\(320px, calc\(100vw - 32px\)\)/);
 });
+
+test('room header keeps names readable on 320px and shows disabled call buttons', () => {
+  const src = readFileSync(join(chatDir, 'RoomHeader/RoomHeader.vue'), 'utf8');
+  assert.match(src, /@media \(max-width: 359px\)[^]*\.yc-rh \.yc-btn \{\s*min-width: 36px/);
+  assert.match(src, /\.yc-rh__calls \.yc-btn\[aria-disabled='true'\] \{\s*background: rgb\(var\(--yc-hover-strong\)\);\s*opacity: 0\.6;/);
+});

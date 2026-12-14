@@ -126,6 +126,10 @@ defineEmits(['back', 'topic']);
   padding-inline: 8px;
   border-inline: 1px solid rgb(var(--yc-line));
 }
+.yc-rh__calls .yc-btn[aria-disabled='true'] {
+  background: rgb(var(--yc-hover-strong));
+  opacity: 0.6;
+}
 @media (max-width: 767px) {
   .yc-rh__members {
     display: none;
@@ -152,6 +156,19 @@ defineEmits(['back', 'topic']);
     padding: 0 0;
     font-size: var(--yc-fs-xs);
     line-height: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .yc-rh {
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .yc-rh > :is(.yc-avatar, .yc-rh__glyph) {
+    display: none;
+  }
+  .yc-rh .yc-btn {
+    min-width: 36px;
+    height: 36px;
   }
 }
 @media (min-width: 768px) {
