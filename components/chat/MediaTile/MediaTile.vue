@@ -49,7 +49,7 @@ defineEmits(['open']);
   justify-content: center;
   background: rgb(0 0 0 / 0.18);
   color: rgb(var(--yc-on-accent));
-  font-size: 28px;
+  font-size: var(--yc-icon-xl);
 }
 .yc-media__cap {
   position: absolute;

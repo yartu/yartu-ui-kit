@@ -59,7 +59,7 @@ defineEmits(['update:modelValue']);
 .yc-bt__icon {
   position: relative;
   display: inline-flex;
-  font-size: 22px;
+  font-size: var(--yc-icon-lg);
 }
 .yc-bt__badge {
   position: absolute;

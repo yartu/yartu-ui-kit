@@ -66,7 +66,7 @@ defineProps({
   border-radius: var(--yc-r-sm);
   background: rgb(var(--yc-hover-strong));
   color: rgb(var(--yc-muted));
-  font-size: 20px;
+  font-size: var(--yc-icon-md);
 }
 .yc-upload__thumb img {
   width: 100%;

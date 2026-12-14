@@ -30,6 +30,6 @@ defineProps({
 .yc-btn--lg {
   min-width: 44px;
   height: 44px;
-  font-size: 22px;
+  font-size: var(--yc-icon-lg);
 }
 </style>

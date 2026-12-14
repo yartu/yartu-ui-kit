@@ -116,7 +116,7 @@ defineEmits(['select', 'add']);
   justify-content: center;
   background: rgb(var(--yc-rail));
   color: rgb(var(--yc-on-rail));
-  font-size: 10px;
+  font-size: var(--yc-fs-3xs);
 }
 .yc-rail__add {
   display: inline-flex;

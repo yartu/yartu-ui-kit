@@ -56,7 +56,7 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
   font-weight: 800;
 }
 .yc-call__state {
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(var(--yc-on-rail) / 0.72);
   font-size: var(--yc-fs-sm);
 }
 .yc-call__actions {

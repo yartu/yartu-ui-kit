@@ -67,7 +67,7 @@ const glyphs = { search: 'yi-search', error: 'yi-alert', lock: 'yi-lock', offlin
   border-radius: 50%;
   background: rgb(var(--yc-hover-strong));
   color: rgb(var(--yc-text-2));
-  font-size: 20px;
+  font-size: var(--yc-icon-md);
 }
 .yc-empty__glyph--error,
 .yc-empty__glyph--offline {

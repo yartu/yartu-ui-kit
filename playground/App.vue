@@ -49,7 +49,7 @@
       <y-chat-banner tone="info">Çevrimdışı çalışıyorsun. Mesajlar bağlantı gelince gönderilir.</y-chat-banner>
     </div></section>
     <section class="pg-card"><h3>Uploads</h3><div style="display:grid;gap:8px;padding:12px">
-      <y-chat-upload-item name="Q4-rapor.pdf" caption="2,4 MB · %%" :progress="62"><template #actions><y-chat-icon-button icon="yi yi-close" label="Cancel" /></template></y-chat-upload-item>
+      <y-chat-upload-item name="Q4-rapor.pdf" caption="2,4 MB · %62" :progress="62"><template #actions><y-chat-icon-button icon="yi yi-close" label="Cancel" /></template></y-chat-upload-item>
       <y-chat-upload-item name="sunum-final-v3.pptx" error="Yüklenemedi. Bağlantını kontrol edip tekrar dene."><template #thumb><i class="yi yi-alert"></i></template><template #actions><button class="yc-msg__link" style="color:rgb(var(--yc-accent));font-weight:700;background:none;border:0;padding:0 8px;cursor:pointer">Yeniden dene</button><y-chat-icon-button icon="yi yi-close" label="Remove" /></template></y-chat-upload-item>
     </div></section>
     <section class="pg-card"><h3>Empty variants</h3><div style="display:grid;grid-template-columns:1fr 1fr">
