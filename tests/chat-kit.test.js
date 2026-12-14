@@ -57,6 +57,7 @@ test('call card maps legacy states and uses an upright glyph', () => {
   assert.ok(!src.includes('rotate-[135deg]'));
   const g = readFileSync(join(chatDir, 'CallGlyph/CallGlyph.vue'), 'utf8');
   for (const a of ['aria-hidden="true"', 'focusable="false"', 'viewBox="0 0 24 24"', 'fill="currentColor"']) assert.ok(g.includes(a), a);
+  assert.ok(g.includes('C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67'), 'hang-up handset spans the full 24 box');
 });
 
 test('call bar and mini shells keep a11y roles, logical props and media rules', () => {
