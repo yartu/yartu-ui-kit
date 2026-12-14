@@ -116,7 +116,7 @@ defineProps({
   display: flex;
   flex: none;
   align-items: center;
-  gap: 2px;
+  gap: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
   .yc-upload__bar span {

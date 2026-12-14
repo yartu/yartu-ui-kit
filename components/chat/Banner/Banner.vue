@@ -58,8 +58,28 @@ const defaultIcon = computed(() => ({ info: 'yi-info', warn: 'yi-alert', error: 
   flex: none;
   gap: 4px;
 }
+.yc-banner__btn {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--yc-r-sm);
+  background: transparent;
+  color: rgb(var(--yc-accent));
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--yc-dur);
+}
+.yc-banner__btn:hover:not(:disabled) {
+  background: rgb(var(--yc-tone) / 0.16);
+}
+.yc-banner__btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 @media (pointer: coarse) {
-  .yc-banner {
+  .yc-banner,
+  .yc-banner__btn {
     min-height: 44px;
   }
 }
