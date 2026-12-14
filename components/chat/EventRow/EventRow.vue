@@ -2,8 +2,7 @@
   <div class="yc-ev" :class="`yc-ev--${variant}`">
     <span class="yc-ev__icon" aria-hidden="true"><y-chat-call-glyph v-if="variant === 'declined' && !icon" /><i v-else :class="iconClass"></i></span>
     <div class="yc-ev__body">
-      <span class="yc-ev__text"><slot></slot></span>
-      <span v-if="meta" class="yc-ev__meta">· <bdi>{{ meta }}</bdi></span>
+      <span class="yc-ev__line"><span class="yc-ev__text"><slot></slot></span><span v-if="meta" class="yc-ev__meta"> · <bdi>{{ meta }}</bdi></span></span>
       <slot name="actions"></slot>
     </div>
     <time v-if="time" class="yc-ev__time"><bdi>{{ time }}</bdi></time>
@@ -63,6 +62,9 @@ const iconClass = computed(() => props.icon || defaults[props.variant] || defaul
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 8px;
+}
+.yc-ev__line {
+  min-width: 0;
 }
 .yc-ev__text b,
 .yc-ev__text strong {

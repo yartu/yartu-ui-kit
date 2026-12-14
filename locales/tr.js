@@ -88,6 +88,7 @@ export default {
     meetingEnded: 'Bitti',
     meetingScheduled: 'Planlandı',
     incomingCall: 'Gelen arama',
+    incomingVideoCall: 'Gelen görüntülü arama',
     outgoingCall: 'Aranıyor',
     inCall: 'Aramada',
     callCalling: 'Aranıyor…',

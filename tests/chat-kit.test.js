@@ -129,5 +129,25 @@ test('decline fills keep 3:1 and darker than the text red in dark theme', () => 
 
 test('event row meta carries the separator', () => {
   const src = readFileSync(join(chatDir, 'EventRow/EventRow.vue'), 'utf8');
-  assert.match(src, /class="yc-ev__meta">· <bdi>/);
+  assert.match(src, /class="yc-ev__meta"> · <bdi>/);
+  assert.match(src, /class="yc-ev__line"><span class="yc-ev__text">/);
+});
+
+test('incoming video card has its own title key and video glyph in every language', async () => {
+  const src = readFileSync(join(chatDir, 'CallCard/CallCard.vue'), 'utf8');
+  assert.match(src, /video: \{ type: Boolean/);
+  assert.match(src, /props\.video \? 'incomingVideoCall'/);
+  assert.match(src, /current === 'ringing' && video" name="video"/);
+  for (const l of ['en', 'tr', 'de', 'ar']) {
+    const c = (await import(join(root, 'locales', `${l}.js`))).default.Chat;
+    assert.ok(c.incomingVideoCall && c.incomingVideoCall !== c.incomingCall, l);
+  }
+});
+
+test('minimize glyph is a picture-in-picture shape and mini keeps a name floor', () => {
+  const g = readFileSync(join(chatDir, 'CallGlyph/CallGlyph.vue'), 'utf8');
+  assert.ok(g.includes("name === 'minimize'"));
+  const mini = readFileSync(join(chatDir, 'CallMini/CallMini.vue'), 'utf8');
+  assert.match(mini, /min-width:\s*4\.5rem/);
+  assert.match(mini, /width:\s*min\(320px, calc\(100vw - 32px\)\)/);
 });

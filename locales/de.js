@@ -88,6 +88,7 @@ export default {
     meetingEnded: 'Beendet',
     meetingScheduled: 'Geplant',
     incomingCall: 'Eingehender Anruf',
+    incomingVideoCall: 'Eingehender Videoanruf',
     outgoingCall: 'Anruf läuft',
     inCall: 'Im Gespräch',
     callCalling: 'Anruf läuft…',

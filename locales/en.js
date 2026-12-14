@@ -88,6 +88,7 @@ export default {
     meetingEnded: 'Ended',
     meetingScheduled: 'Scheduled',
     incomingCall: 'Incoming call',
+    incomingVideoCall: 'Incoming video call',
     outgoingCall: 'Calling',
     inCall: 'In call',
     callCalling: 'Calling…',

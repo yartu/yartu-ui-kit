@@ -88,6 +88,7 @@ export default {
     meetingEnded: 'انتهى',
     meetingScheduled: 'مجدول',
     incomingCall: 'مكالمة واردة',
+    incomingVideoCall: 'مكالمة فيديو واردة',
     outgoingCall: 'جارٍ الاتصال',
     inCall: 'في مكالمة',
     callCalling: 'جارٍ الاتصال…',

@@ -45,17 +45,21 @@ defineProps({
   display: flex;
   height: var(--yc-callmini-strip);
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   padding-inline: 16px 8px;
   font-size: var(--yc-fs-sm);
 }
 .yc-callmini__name {
   min-width: 0;
+  min-width: 4.5rem;
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 800;
+}
+.yc-call__time {
+  flex: none;
 }
 .yc-callmini__actions {
   display: flex;
@@ -83,7 +87,7 @@ defineProps({
 }
 @media (max-width: 767px) {
   .yc-callmini {
-    width: 240px;
+    width: min(320px, calc(100vw - 32px));
   }
   .yc-callmini__video {
     height: 136px;
