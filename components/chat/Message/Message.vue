@@ -130,7 +130,11 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color var(--yc-dur);
+  transition-property: background-color, scale;
+  transition-duration: var(--yc-dur);
+}
+.yc-msg__state .yc-msg__link:active {
+  scale: 0.96;
 }
 .yc-msg__state .yc-msg__link:hover {
   background: rgb(var(--yc-hover-strong));

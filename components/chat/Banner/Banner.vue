@@ -34,6 +34,7 @@ const defaultIcon = computed(() => ({ info: 'yi-info', warn: 'yi-alert', error: 
   font-size: var(--yc-fs-sm);
   font-weight: 600;
   line-height: 20px;
+  text-wrap: pretty;
 }
 .yc-banner--warn {
   --yc-tone: var(--y-yellow);

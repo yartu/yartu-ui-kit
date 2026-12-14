@@ -87,6 +87,7 @@ const glyphs = { search: 'yi-search', error: 'yi-alert', lock: 'yi-lock', offlin
   color: rgb(var(--yc-text));
   font-size: var(--yc-fs-xl);
   font-weight: 800;
+  text-wrap: balance;
 }
 .yc-empty__desc {
   max-width: 340px;
@@ -94,6 +95,7 @@ const glyphs = { search: 'yi-search', error: 'yi-alert', lock: 'yi-lock', offlin
   color: rgb(var(--yc-muted));
   font-size: var(--yc-fs-base);
   line-height: 20px;
+  text-wrap: pretty;
 }
 .yc-empty__actions {
   display: flex;
