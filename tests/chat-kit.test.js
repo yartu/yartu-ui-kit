@@ -71,3 +71,17 @@ test('call bar and mini shells keep a11y roles, logical props and media rules', 
   }
   assert.ok(mini.includes('dir="auto"'));
 });
+
+test('call button fills keep 3:1 against white icons in both themes', () => {
+  const lum = (rgb) => {
+    const [r, g, b] = rgb.map((x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const ratio = (rgb) => 1.05 / (lum(rgb) + 0.05);
+  const css = readFileSync(join(chatDir, '../../assets/css/chat.css'), 'utf8');
+  const tw = readFileSync(join(chatDir, '../../assets/css/tailwind-input.css'), 'utf8');
+  const triple = (src, name, nth = 0) => [...src.matchAll(new RegExp(`${name}:\\s*(\\d+) (\\d+) (\\d+);`, 'g'))][nth].slice(1).map(Number);
+  assert.ok(ratio(triple(css, '--yc-call-accept')) >= 3);
+  assert.ok(ratio(triple(tw, '--y-red-3', 0)) >= 3);
+  assert.ok(ratio(triple(tw, '--y-red-3', 1)) >= 3);
+});

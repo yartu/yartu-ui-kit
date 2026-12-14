@@ -21,6 +21,7 @@
   --yc-busy: var(--y-red-3);
   --yc-offline: 150 157 177;
   --yc-call: var(--y-green);
+  --yc-call-accept: 46 139 72;
   --yc-call-decline: var(--y-red-3);
   --yc-call-surface: 22 29 56;
 

@@ -116,7 +116,7 @@ const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', m
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: rgb(var(--yc-call));
+  background: rgb(var(--yc-call-accept));
   color: rgb(var(--yc-on-accent));
   font-size: var(--yc-fs-xl);
 }
