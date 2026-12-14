@@ -2,8 +2,8 @@
   <div class="yc-callbar" role="toolbar" :aria-label="label || chatT('callControls')">
     <div class="yc-call__timer">
       <span class="yc-call__time" role="timer" aria-live="off">{{ duration }}</span>
-      <span v-if="participants" class="yc-call__people" :aria-label="participantsLabel">
-        <i class="yi yi-users" aria-hidden="true"></i>
+      <span v-if="participants" class="yc-call__people" role="img" :aria-label="participantsLabel">
+        <i class="yi yi-user" aria-hidden="true"></i>
         <bdi>{{ participants }}</bdi>
       </span>
     </div>
@@ -68,7 +68,7 @@ defineProps({
   background: rgb(var(--yc-on-rail) / 0.08);
   color: rgb(var(--yc-on-accent));
 }
-.yc-callbar .yc-btn:hover:not(:disabled) {
+.yc-callbar .yc-btn:hover:not(:disabled):not([aria-disabled='true']) {
   background: rgb(var(--yc-on-rail) / 0.16);
   color: rgb(var(--yc-on-accent));
 }

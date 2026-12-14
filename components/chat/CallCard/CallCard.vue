@@ -47,7 +47,7 @@ const current = computed(() => {
 const title = computed(() => chatT(keys[current.value]));
 const pulsing = computed(() => current.value === 'calling' || current.value === 'ringing');
 const bad = computed(() => current.value === 'missed' || current.value === 'failed');
-const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', missed: 'yi yi-phone', failed: 'yi yi-warning' })[current.value] || '');
+const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', missed: 'yi yi-phone', failed: 'yi yi-alert' })[current.value] || '');
 </script>
 
 <style>

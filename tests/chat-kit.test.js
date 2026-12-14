@@ -90,3 +90,10 @@ test('aria-disabled icon buttons are dimmed like native disabled ones', () => {
   const css = readFileSync(join(chatDir, '../../assets/css/chat.css'), 'utf8');
   assert.match(css, /\.yc-btn\[aria-disabled='true'\]\s*\{\s*opacity: 0\.4/);
 });
+
+test('call components use only icon classes the font has', () => {
+  const files = ['CallBar/CallBar.vue', 'CallCard/CallCard.vue'].map((f) => readFileSync(join(chatDir, f), 'utf8'));
+  for (const src of files) assert.doesNotMatch(src, /yi-(users|warning|monitor)\b/);
+  assert.match(files[0], /class="yc-call__people" role="img"/);
+  assert.match(files[0], /:not\(\[aria-disabled='true'\]\)/);
+});

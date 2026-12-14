@@ -39,7 +39,7 @@
       <y-chat-call-bar duration="04:12" :participants="3" participants-label="3 participants">
         <y-chat-icon-button class="yc-btn--off" icon="yi yi-mic" label="Unmute" />
         <y-chat-icon-button icon="yi yi-video" label="Turn camera off" />
-        <y-chat-icon-button icon="yi yi-monitor" label="Share screen" />
+        <y-chat-icon-button icon="yi yi-expand" label="Share screen" />
         <y-chat-icon-button class="yc-btn--decline" icon="yi yi-phone" label="Leave" />
       </y-chat-call-bar>
       <y-chat-call-mini name="Alice Aydin" duration="04:12"><template #video><div style="height:100%;background:#556"></div></template><y-chat-icon-button icon="yi yi-mic" label="Mute" /><y-chat-icon-button icon="yi yi-phone" label="Leave" /></y-chat-call-mini>
