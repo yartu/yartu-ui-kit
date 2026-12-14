@@ -85,3 +85,8 @@ test('call button fills keep 3:1 against white icons in both themes', () => {
   assert.ok(ratio(triple(tw, '--y-red-3', 0)) >= 3);
   assert.ok(ratio(triple(tw, '--y-red-3', 1)) >= 3);
 });
+
+test('aria-disabled icon buttons are dimmed like native disabled ones', () => {
+  const css = readFileSync(join(chatDir, '../../assets/css/chat.css'), 'utf8');
+  assert.match(css, /\.yc-btn\[aria-disabled='true'\]\s*\{\s*opacity: 0\.4/);
+});
