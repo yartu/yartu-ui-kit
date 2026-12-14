@@ -102,7 +102,7 @@
   height: var(--yc-touch);
   border-radius: var(--yc-r-md);
   color: rgb(var(--yc-muted));
-  font-size: 18px;
+  font-size: var(--yc-fs-xl);
   transition: background-color var(--yc-dur) var(--yc-ease), color var(--yc-dur) var(--yc-ease), transform 90ms var(--yc-ease);
 }
 
