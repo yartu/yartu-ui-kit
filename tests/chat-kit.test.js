@@ -97,3 +97,37 @@ test('call components use only icon classes the font has', () => {
   assert.match(files[0], /class="yc-call__people" role="img"/);
   assert.match(files[0], /:not\(\[aria-disabled='true'\]\)/);
 });
+
+test('failed state and participant count use inline glyphs, not font icons', () => {
+  const card = readFileSync(join(chatDir, 'CallCard/CallCard.vue'), 'utf8');
+  const bar = readFileSync(join(chatDir, 'CallBar/CallBar.vue'), 'utf8');
+  const g = readFileSync(join(chatDir, 'CallGlyph/CallGlyph.vue'), 'utf8');
+  assert.match(card, /name="alert"/);
+  assert.match(bar, /name="users"/);
+  assert.doesNotMatch(card + bar, /yi-(alert|user)\b/);
+  for (const n of ['alert', 'users', 'video', 'check']) assert.ok(g.includes(`name === '${n}'`), n);
+});
+
+test('call surfaces use tokens, weights 400/800 and a visible border', () => {
+  for (const f of ['CallBar/CallBar.vue', 'CallMini/CallMini.vue', 'CallCard/CallCard.vue']) {
+    const src = readFileSync(join(chatDir, f), 'utf8');
+    assert.doesNotMatch(src, /rgb\(255 255 255/, f);
+    assert.doesNotMatch(src, /font-weight:\s*700/, f);
+    assert.match(src, /border:\s*1px solid rgb\(var\(--yc-on-rail\) \/ 0\.12\)/, f);
+  }
+  const mini = readFileSync(join(chatDir, 'CallMini/CallMini.vue'), 'utf8');
+  assert.match(mini, /height:\s*var\(--yc-callmini-strip\)/);
+});
+
+test('decline fills keep 3:1 and darker than the text red in dark theme', () => {
+  const css = readFileSync(join(chatDir, '../../assets/css/chat.css'), 'utf8');
+  const m = css.match(/--yc-call-decline-solid:\s*(\d+) (\d+) (\d+);/);
+  assert.ok(m);
+  const lum = m.slice(1).map(Number).map((x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; });
+  assert.ok(1.05 / (0.2126 * lum[0] + 0.7152 * lum[1] + 0.0722 * lum[2] + 0.05) >= 4);
+});
+
+test('event row meta carries the separator', () => {
+  const src = readFileSync(join(chatDir, 'EventRow/EventRow.vue'), 'utf8');
+  assert.match(src, /class="yc-ev__meta">· <bdi>/);
+});

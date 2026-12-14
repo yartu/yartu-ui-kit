@@ -32,6 +32,7 @@ defineProps({
   overflow: hidden;
   border-radius: var(--yc-r-lg);
   background: rgb(var(--yc-call-surface));
+  border: 1px solid rgb(var(--yc-on-rail) / 0.12);
   box-shadow: var(--yc-shadow-float);
   color: rgb(var(--yc-on-accent));
 }
@@ -42,10 +43,10 @@ defineProps({
 }
 .yc-callmini__strip {
   display: flex;
-  height: 48px;
+  height: var(--yc-callmini-strip);
   align-items: center;
   gap: 8px;
-  padding-inline: 12px 8px;
+  padding-inline: 16px 8px;
   font-size: var(--yc-fs-sm);
 }
 .yc-callmini__name {
@@ -54,7 +55,7 @@ defineProps({
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 700;
+  font-weight: 800;
 }
 .yc-callmini__actions {
   display: flex;
@@ -72,7 +73,7 @@ defineProps({
   color: rgb(var(--yc-on-accent));
 }
 .yc-callmini .yc-btn--off {
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(var(--yc-on-rail) / 0.16);
 }
 @media (pointer: coarse) {
   .yc-callmini .yc-btn {

@@ -3,7 +3,7 @@
     <div class="yc-call__timer">
       <span class="yc-call__time" role="timer" aria-live="off">{{ duration }}</span>
       <span v-if="participants" class="yc-call__people" role="img" :aria-label="participantsLabel">
-        <i class="yi yi-user" aria-hidden="true"></i>
+        <y-chat-call-glyph name="users" />
         <bdi>{{ participants }}</bdi>
       </span>
     </div>
@@ -17,6 +17,7 @@ export default { name: 'y-chat-call-bar' };
 
 <script setup>
 import { chatT } from '../utils';
+import YChatCallGlyph from '../CallGlyph/CallGlyph.vue';
 
 defineProps({
   label: { type: String, default: '' },
@@ -35,6 +36,7 @@ defineProps({
   border-radius: 9999px;
   background: rgb(var(--yc-call-surface));
   padding: 8px;
+  border: 1px solid rgb(var(--yc-on-rail) / 0.12);
   box-shadow: var(--yc-shadow-float);
   color: rgb(var(--yc-on-accent));
 }
@@ -43,12 +45,12 @@ defineProps({
   flex: none;
   align-items: center;
   gap: 8px;
-  padding-inline: 12px 4px;
+  padding-inline: 16px 4px;
   font-size: var(--yc-fs-sm);
 }
 .yc-call__time {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 800;
 }
 .yc-call__people {
   display: inline-flex;
@@ -73,10 +75,10 @@ defineProps({
   color: rgb(var(--yc-on-accent));
 }
 .yc-callbar .yc-btn--off {
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(var(--yc-on-rail) / 0.16);
 }
 .yc-callbar .yc-btn--decline {
-  background: rgb(var(--yc-call-decline));
+  background: rgb(var(--yc-call-decline-solid));
 }
 @media (pointer: coarse) {
   .yc-callbar .yc-btn {
@@ -90,7 +92,7 @@ defineProps({
     border-radius: var(--yc-r-xl);
   }
   .yc-call__timer {
-    padding-inline: 12px;
+    padding-inline: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

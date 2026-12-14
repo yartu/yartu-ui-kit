@@ -23,6 +23,9 @@
   --yc-call: var(--y-green);
   --yc-call-accept: 46 139 72;
   --yc-call-decline: var(--y-red-3);
+  --yc-call-decline-solid: 233 63 63;
+  --yc-callmini-strip: 48px;
+  --yc-chat-tabs: 56px;
   --yc-call-surface: 22 29 56;
 
   --yc-r-sm: 6px;

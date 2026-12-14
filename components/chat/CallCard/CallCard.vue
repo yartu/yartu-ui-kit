@@ -4,7 +4,8 @@
     <div class="yc-call__text">
       <span class="yc-call__name" dir="auto">{{ name }}</span>
       <span class="yc-call__state">
-        <i v-if="icon" :class="['yc-call__sicon', icon, { 'yc-call__sicon--bad': bad }]" aria-hidden="true"></i>
+        <y-chat-call-glyph v-if="current === 'failed'" name="alert" class="yc-call__sicon yc-call__sicon--bad" />
+        <i v-else-if="icon" :class="['yc-call__sicon', icon, { 'yc-call__sicon--bad': bad }]" aria-hidden="true"></i>
         <span v-else-if="current === 'connecting'" class="yc-call__spin" aria-hidden="true"></span>
         {{ title }}<template v-if="meta"> · <bdi>{{ meta }}</bdi></template>
       </span>
@@ -20,6 +21,7 @@ export default { name: 'y-chat-call-card' };
 <script setup>
 import { computed } from 'vue';
 import YChatAvatar from '../Avatar/Avatar.vue';
+import YChatCallGlyph from '../CallGlyph/CallGlyph.vue';
 import { chatT } from '../utils';
 
 const props = defineProps({
@@ -47,7 +49,7 @@ const current = computed(() => {
 const title = computed(() => chatT(keys[current.value]));
 const pulsing = computed(() => current.value === 'calling' || current.value === 'ringing');
 const bad = computed(() => current.value === 'missed' || current.value === 'failed');
-const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', missed: 'yi yi-phone', failed: 'yi yi-alert' })[current.value] || '');
+const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', missed: 'yi yi-phone' })[current.value] || '');
 </script>
 
 <style>
@@ -59,6 +61,7 @@ const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', m
   border-radius: var(--yc-r-xl);
   background: rgb(var(--yc-call-surface));
   padding: 14px 16px;
+  border: 1px solid rgb(var(--yc-on-rail) / 0.12);
   box-shadow: var(--yc-shadow-modal);
   color: rgb(var(--yc-on-accent));
 }
@@ -121,7 +124,7 @@ const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', m
   font-size: var(--yc-fs-xl);
 }
 .yc-call__btn--decline {
-  background: rgb(var(--yc-call-decline));
+  background: rgb(var(--yc-call-decline-solid));
 }
 @media (prefers-reduced-motion: reduce) {
   .yc-call__ring .yc-avatar__face {
