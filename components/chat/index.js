@@ -3,6 +3,7 @@ import YChatBanner from './Banner';
 import YChatBadge from './Badge';
 import YChatBottomTabs from './BottomTabs';
 import YChatCallCard from './CallCard';
+import YChatCallGlyph from './CallGlyph';
 import YChatComposer from './Composer';
 import YChatComposerStrip from './ComposerStrip';
 import YChatDivider from './Divider';
@@ -42,6 +43,7 @@ export {
   YChatBadge,
   YChatBottomTabs,
   YChatCallCard,
+  YChatCallGlyph,
   YChatComposer,
   YChatComposerStrip,
   YChatDivider,

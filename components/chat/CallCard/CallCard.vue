@@ -1,9 +1,13 @@
 <template>
   <div class="yc-call" :class="`yc-call--${state}`" role="group" :aria-label="title">
-    <y-chat-avatar :name="name" :src="avatarSrc" size="lg" shape="circle" :class="{ 'yc-call__ring': state !== 'active' }" />
+    <y-chat-avatar :name="name" :src="avatarSrc" size="lg" shape="circle" :class="{ 'yc-call__ring': pulsing }" />
     <div class="yc-call__text">
       <span class="yc-call__name" dir="auto">{{ name }}</span>
-      <span class="yc-call__state">{{ title }}<template v-if="meta"> · <bdi>{{ meta }}</bdi></template></span>
+      <span class="yc-call__state">
+        <i v-if="icon" :class="['yc-call__sicon', icon, { 'yc-call__sicon--bad': bad }]" aria-hidden="true"></i>
+        <span v-else-if="current === 'connecting'" class="yc-call__spin" aria-hidden="true"></span>
+        {{ title }}<template v-if="meta"> · <bdi>{{ meta }}</bdi></template>
+      </span>
     </div>
     <div class="yc-call__actions"><slot></slot></div>
   </div>
@@ -24,7 +28,26 @@ const props = defineProps({
   state: { type: String, default: 'incoming' },
   meta: { type: String, default: '' },
 });
-const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoingCall', active: 'inCall' }[props.state] || 'inCall'));
+const legacy = { incoming: 'ringing', outgoing: 'calling' };
+const keys = {
+  calling: 'callCalling',
+  ringing: 'incomingCall',
+  connecting: 'callConnecting',
+  active: 'callActive',
+  ended: 'callEnded',
+  missed: 'callMissed',
+  declined: 'callDeclined',
+  busy: 'callBusy',
+  failed: 'callFailed',
+};
+const current = computed(() => {
+  const s = legacy[props.state] || props.state;
+  return s in keys ? s : 'active';
+});
+const title = computed(() => chatT(keys[current.value]));
+const pulsing = computed(() => current.value === 'calling' || current.value === 'ringing');
+const bad = computed(() => current.value === 'missed' || current.value === 'failed');
+const icon = computed(() => ({ calling: 'yi yi-phone', ringing: 'yi yi-phone', missed: 'yi yi-phone', failed: 'yi yi-warning' })[current.value] || '');
 </script>
 
 <style>
@@ -41,6 +64,28 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
 }
 .yc-call__ring .yc-avatar__face {
   animation: yc-ring 1.6s infinite;
+}
+.yc-call__sicon {
+  margin-inline-end: 4px;
+}
+.yc-call__sicon--bad {
+  color: rgb(var(--yc-call-decline));
+}
+.yc-call__spin {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 4px;
+  border: 2px solid rgb(var(--yc-on-rail) / 0.32);
+  border-top-color: rgb(var(--yc-on-accent));
+  border-radius: 9999px;
+  vertical-align: middle;
+  animation: yc-call-spin 0.9s linear infinite;
+}
+@keyframes yc-call-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .yc-call__text {
   display: flex;
@@ -81,6 +126,12 @@ const title = computed(() => chatT({ incoming: 'incomingCall', outgoing: 'outgoi
 @media (prefers-reduced-motion: reduce) {
   .yc-call__ring .yc-avatar__face {
     animation: none;
+    box-shadow: 0 0 0 2px rgb(var(--yc-call));
+  }
+  .yc-call__spin {
+    animation: none;
+    border-color: rgb(var(--yc-on-accent));
+    border-width: 8px;
   }
 }
 </style>

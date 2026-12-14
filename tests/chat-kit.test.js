@@ -42,3 +42,19 @@ test('chat keys used by components exist in en', async () => {
   }
   for (const k of used) assert.ok(k in en, k);
 });
+
+test('call card state titles exist in every language', async () => {
+  const keys = ['callCalling', 'incomingCall', 'callConnecting', 'callActive', 'callEnded', 'callMissed', 'callDeclined', 'callBusy', 'callFailed'];
+  for (const l of ['en', 'tr', 'de', 'ar']) {
+    const c = (await import(join(root, 'locales', `${l}.js`))).default.Chat;
+    for (const k of keys) assert.ok(typeof c[k] === 'string' && c[k].length > 0, `${l}.${k}`);
+  }
+});
+
+test('call card maps legacy states and uses an upright glyph', () => {
+  const src = readFileSync(join(chatDir, 'CallCard/CallCard.vue'), 'utf8');
+  assert.ok(src.includes("incoming: 'ringing'") && src.includes("outgoing: 'calling'"));
+  assert.ok(!src.includes('rotate-[135deg]'));
+  const g = readFileSync(join(chatDir, 'CallGlyph/CallGlyph.vue'), 'utf8');
+  for (const a of ['aria-hidden="true"', 'focusable="false"', 'viewBox="0 0 24 24"', 'fill="currentColor"']) assert.ok(g.includes(a), a);
+});

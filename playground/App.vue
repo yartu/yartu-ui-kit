@@ -28,6 +28,15 @@
     <section class="pg-card"><h3>Calls</h3><div style="display:grid;gap:12px;padding:12px;background:#334">
       <y-chat-call-card name="Alice Aydin" state="incoming"><button class="yc-call__btn yc-call__btn--decline" aria-label="Decline"><i class="yi yi-phone"></i></button><button class="yc-call__btn" aria-label="Accept"><i class="yi yi-phone"></i></button></y-chat-call-card>
       <y-chat-call-card name="Bob Bulut" state="active" meta="04:12" />
+      <y-chat-call-card name="Durum calling" state="calling" />
+      <y-chat-call-card name="Durum ringing" state="ringing" />
+      <y-chat-call-card name="Durum connecting" state="connecting" />
+      <y-chat-call-card name="Durum ended" state="ended" />
+      <y-chat-call-card name="Durum missed" state="missed" />
+      <y-chat-call-card name="Durum declined" state="declined" />
+      <y-chat-call-card name="Durum busy" state="busy" />
+      <y-chat-call-card name="Durum failed" state="failed" />
+      <div style="display:flex;gap:12px;align-items:center;color:#fff"><span style="font-size:18px"><y-chat-call-glyph /></span><span style="font-size:44px"><y-chat-call-glyph /></span></div>
     </div></section>
     <section class="pg-card"><h3>Empty state</h3><div><y-chat-empty-state title="Bir sohbet seçin" description="Listeden bir sohbet seçin ya da yenisini başlatın."><button class="yc-comp__send" style="padding:0 14px;font-size:13px;font-weight:700">Yeni sohbet</button></y-chat-empty-state></div></section>
     <section class="pg-card"><h3>Members</h3><div><y-chat-member-row v-for="m in members" :key="m.name" v-bind="m" /></div></section>

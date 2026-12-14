@@ -1,6 +1,6 @@
 <template>
   <div class="yc-ev" :class="`yc-ev--${variant}`">
-    <span class="yc-ev__icon" aria-hidden="true"><i :class="iconClass"></i></span>
+    <span class="yc-ev__icon" aria-hidden="true"><y-chat-call-glyph v-if="variant === 'declined' && !icon" /><i v-else :class="iconClass"></i></span>
     <div class="yc-ev__body">
       <span class="yc-ev__text"><slot></slot></span>
       <span v-if="meta" class="yc-ev__meta"><bdi>{{ meta }}</bdi></span>
@@ -16,6 +16,7 @@ export default { name: 'y-chat-event-row' };
 
 <script setup>
 import { computed } from 'vue';
+import YChatCallGlyph from '../CallGlyph/CallGlyph.vue';
 
 const props = defineProps({
   variant: { type: String, default: 'info' },
