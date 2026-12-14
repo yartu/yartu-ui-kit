@@ -98,6 +98,8 @@ export default {
     callDeclined: 'Abgelehnt',
     callBusy: 'Besetzt',
     callFailed: 'Anruf nicht zustande gekommen',
+    callControls: 'Anrufsteuerung',
+    callMini: 'Anruf, kleines Fenster',
     accept: 'Annehmen',
     decline: 'Ablehnen',
     hangUp: 'Beenden',

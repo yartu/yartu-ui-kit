@@ -98,6 +98,8 @@ export default {
     callDeclined: 'تم الرفض',
     callBusy: 'مشغول',
     callFailed: 'تعذر إجراء المكالمة',
+    callControls: 'عناصر التحكم في المكالمة',
+    callMini: 'مكالمة، نافذة صغيرة',
     accept: 'قبول',
     decline: 'رفض',
     hangUp: 'إنهاء',

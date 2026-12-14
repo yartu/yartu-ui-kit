@@ -2,8 +2,10 @@ import YChatAvatar from './Avatar';
 import YChatBanner from './Banner';
 import YChatBadge from './Badge';
 import YChatBottomTabs from './BottomTabs';
+import YChatCallBar from './CallBar';
 import YChatCallCard from './CallCard';
 import YChatCallGlyph from './CallGlyph';
+import YChatCallMini from './CallMini';
 import YChatComposer from './Composer';
 import YChatComposerStrip from './ComposerStrip';
 import YChatDivider from './Divider';
@@ -42,8 +44,10 @@ export {
   YChatBanner,
   YChatBadge,
   YChatBottomTabs,
+  YChatCallBar,
   YChatCallCard,
   YChatCallGlyph,
+  YChatCallMini,
   YChatComposer,
   YChatComposerStrip,
   YChatDivider,

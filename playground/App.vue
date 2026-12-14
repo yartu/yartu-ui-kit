@@ -36,6 +36,14 @@
       <y-chat-call-card name="Durum declined" state="declined" />
       <y-chat-call-card name="Durum busy" state="busy" />
       <y-chat-call-card name="Durum failed" state="failed" />
+      <y-chat-call-bar duration="04:12" :participants="3" participants-label="3 participants">
+        <y-chat-icon-button class="yc-btn--off" icon="yi yi-mic" label="Unmute" />
+        <y-chat-icon-button icon="yi yi-video" label="Turn camera off" />
+        <y-chat-icon-button icon="yi yi-monitor" label="Share screen" />
+        <y-chat-icon-button class="yc-btn--decline" icon="yi yi-phone" label="Leave" />
+      </y-chat-call-bar>
+      <y-chat-call-mini name="Alice Aydin" duration="04:12"><template #video><div style="height:100%;background:#556"></div></template><y-chat-icon-button icon="yi yi-mic" label="Mute" /><y-chat-icon-button icon="yi yi-phone" label="Leave" /></y-chat-call-mini>
+      <div dir="rtl"><y-chat-call-mini name="علي" duration="04:12"><template #video><div style="height:100%;background:#556"></div></template><y-chat-icon-button class="yc-btn--off" icon="yi yi-mic" label="Unmute" /></y-chat-call-mini></div>
       <div style="display:flex;gap:12px;align-items:center;color:#fff"><span style="font-size:18px"><y-chat-call-glyph /></span><span style="font-size:44px"><y-chat-call-glyph /></span></div>
     </div></section>
     <section class="pg-card"><h3>Empty state</h3><div><y-chat-empty-state title="Bir sohbet seçin" description="Listeden bir sohbet seçin ya da yenisini başlatın."><button class="yc-comp__send" style="padding:0 14px;font-size:13px;font-weight:700">Yeni sohbet</button></y-chat-empty-state></div></section>

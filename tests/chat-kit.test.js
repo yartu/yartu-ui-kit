@@ -58,3 +58,15 @@ test('call card maps legacy states and uses an upright glyph', () => {
   const g = readFileSync(join(chatDir, 'CallGlyph/CallGlyph.vue'), 'utf8');
   for (const a of ['aria-hidden="true"', 'focusable="false"', 'viewBox="0 0 24 24"', 'fill="currentColor"']) assert.ok(g.includes(a), a);
 });
+
+test('call bar and mini shells keep a11y roles, logical props and media rules', () => {
+  const bar = readFileSync(join(chatDir, 'CallBar/CallBar.vue'), 'utf8');
+  const mini = readFileSync(join(chatDir, 'CallMini/CallMini.vue'), 'utf8');
+  for (const a of ['role="toolbar"', 'role="timer"', 'aria-live="off"', 'tabular-nums']) assert.ok(bar.includes(a), a);
+  assert.ok(mini.includes('role="group"') && mini.includes('role="timer"'));
+  for (const src of [bar, mini]) {
+    assert.ok(!/\b(left|right)\s*:/.test(src) && !src.includes('v-html'));
+    assert.ok(src.includes('prefers-reduced-motion') && src.includes('pointer: coarse'));
+  }
+  assert.ok(mini.includes('dir="auto"'));
+});

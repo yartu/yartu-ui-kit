@@ -98,6 +98,8 @@ export default {
     callDeclined: 'Declined',
     callBusy: 'Busy',
     callFailed: 'Call could not connect',
+    callControls: 'Call controls',
+    callMini: 'Call, small window',
     accept: 'Accept',
     decline: 'Decline',
     hangUp: 'End',

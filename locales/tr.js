@@ -98,6 +98,8 @@ export default {
     callDeclined: 'Reddedildi',
     callBusy: 'Meşgul',
     callFailed: 'Arama bağlanamadı',
+    callControls: 'Arama kontrolleri',
+    callMini: 'Arama, küçük pencere',
     accept: 'Kabul et',
     decline: 'Reddet',
     hangUp: 'Bitir',
