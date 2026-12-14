@@ -34,6 +34,32 @@
     <section class="pg-card"><h3>Bottom tabs</h3><div><y-chat-bottom-tabs v-model="tab" :tabs="bottomTabs" /></div></section>
   </div>
 
+  <div v-else-if="view === 'states'" class="pg-gallery yc-root">
+    <section class="pg-card"><h3>Message states</h3><div role="log">
+      <y-chat-message author="Alice Aydin" time="14:02" seed="alice">Tasarım kararlarını toplantı notuna ekledim.</y-chat-message>
+      <y-chat-message author="Bob Bulut" time="14:03" seed="bob" state="sending">Dosyayı şimdi yüklüyorum, birkaç saniye sürer.</y-chat-message>
+      <y-chat-message author="Bob Bulut" time="14:04" seed="bob" state="failed">Bu mesaj ağ hatası yüzünden gönderilemedi.<template #state><button class="yc-msg__link">Yeniden dene</button><button class="yc-msg__link yc-msg__link--danger">Sil</button></template></y-chat-message>
+      <y-chat-message author="Alice Aydin" time="14:05" seed="alice" deleted />
+      <y-chat-message author="Alice Aydin" time="14:06" seed="alice" edited>Toplantı saati 15:30 olarak güncellendi.</y-chat-message>
+    </div></section>
+    <section class="pg-card"><h3>Banners</h3><div>
+      <y-chat-banner tone="warn">Bağlantı kesildi. Yeniden bağlanılıyor…</y-chat-banner>
+      <y-chat-banner tone="error">Sunucuya ulaşılamıyor.<template #actions><button class="yc-msg__link" style="color:rgb(var(--yc-accent));font-weight:700;background:none;border:0;padding:0 8px;cursor:pointer">Yeniden dene</button></template></y-chat-banner>
+      <y-chat-banner tone="ok">Bağlantı yeniden kuruldu.</y-chat-banner>
+      <y-chat-banner tone="info">Çevrimdışı çalışıyorsun. Mesajlar bağlantı gelince gönderilir.</y-chat-banner>
+    </div></section>
+    <section class="pg-card"><h3>Uploads</h3><div style="display:grid;gap:8px;padding:12px">
+      <y-chat-upload-item name="Q4-rapor.pdf" caption="2,4 MB · %%" :progress="62"><template #actions><y-chat-icon-button icon="yi yi-close" label="Cancel" /></template></y-chat-upload-item>
+      <y-chat-upload-item name="sunum-final-v3.pptx" error="Yüklenemedi. Bağlantını kontrol edip tekrar dene."><template #thumb><i class="yi yi-alert"></i></template><template #actions><button class="yc-msg__link" style="color:rgb(var(--yc-accent));font-weight:700;background:none;border:0;padding:0 8px;cursor:pointer">Yeniden dene</button><y-chat-icon-button icon="yi yi-close" label="Remove" /></template></y-chat-upload-item>
+    </div></section>
+    <section class="pg-card"><h3>Empty variants</h3><div style="display:grid;grid-template-columns:1fr 1fr">
+      <y-chat-empty-state tone="search" title="Sonuç bulunamadı" description="“tasarım” için eşleşen mesaj yok. Başka bir sözcük dene." />
+      <y-chat-empty-state tone="error" title="Sohbet yüklenemedi" description="Sunucuya ulaşılamadı."><button class="yc-comp__send" style="padding:0 14px;font-size:13px;font-weight:700">Yeniden dene</button></y-chat-empty-state>
+      <y-chat-empty-state tone="lock" title="Erişim yok" description="Bu sohbeti görmek için yetkin yok." />
+      <y-chat-empty-state tone="offline" title="Bağlantı yok" description="İnternet bağlantını kontrol et." />
+    </div></section>
+  </div>
+
   <y-chat-layout v-else class="pg-shell" :stage="view === 'room' ? 'room' : 'list'" :panel-open="panelOpen" :density="density">
     <template #rail>
       <y-chat-workspace-rail :items="workspaces" active-id="w1" />

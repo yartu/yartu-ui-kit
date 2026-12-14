@@ -42,6 +42,8 @@ const cases = {
   Segmented: [{ options: [{ value: 'a', label: 'A' }], modelValue: 'a' }, 'aria-checked="true"'],
   SettingRow: [{ title: 'Notify' }, 'Notify'],
   Layout: [{ stage: 'room' }, 'yc-layout--room'],
+  Banner: [{ tone: 'error' }, 'role="alert"'],
+  UploadItem: [{ name: 'a.pdf', progress: 40 }, 'aria-valuenow="40"'],
   BottomTabs: [{ tabs: [{ id: 'c', label: 'Chats', icon: 'yi yi-chat' }], modelValue: 'c' }, 'aria-current="page"'],
 };
 
@@ -52,5 +54,19 @@ for (const [name, [props, expected]] of Object.entries(cases)) {
     assert.ok(html.includes(expected), `${name}: ${html.slice(0, 200)}`);
   });
 }
+
+test('Message renders failed, sending and deleted states', async () => {
+  const M = await load('Message');
+  const html = async (props) => renderToString(createSSRApp({ render: () => h(M, { author: 'A', ...props }) }));
+  assert.match(await html({ state: 'failed' }), /yc-msg--failed[\s\S]*role="alert"/);
+  assert.match(await html({ state: 'sending' }), /yc-msg--pending/);
+  assert.match(await html({ deleted: true }), /yc-msg__deleted/);
+});
+
+test('EmptyState tone adds a glyph', async () => {
+  const E = await load('EmptyState');
+  const out = await renderToString(createSSRApp({ render: () => h(E, { title: 't', tone: 'lock' }) }));
+  assert.ok(out.includes('yc-empty__glyph--lock'));
+});
 
 test.after(() => server.close());

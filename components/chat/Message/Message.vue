@@ -1,7 +1,7 @@
 <template>
   <article
     class="yc-msg"
-    :class="{ 'yc-msg--cont': continuation, 'yc-msg--mention': mention, 'yc-msg--pinned': pinned, 'yc-msg--selected': selected, 'yc-msg--pending': pending, 'yc-msg--actions-in': actionsInside }"
+    :class="{ 'yc-msg--cont': continuation, 'yc-msg--mention': mention, 'yc-msg--pinned': pinned, 'yc-msg--selected': selected, 'yc-msg--pending': pending || state === 'sending', 'yc-msg--failed': state === 'failed', 'yc-msg--deleted': deleted, 'yc-msg--actions-in': actionsInside }"
     :aria-label="authorLabel"
   >
     <div class="yc-msg__gutter">
@@ -18,7 +18,15 @@
         <i v-if="pinned" class="yi yi-pinned yc-msg__pin" :title="chatT('pinned')" aria-hidden="true"></i>
       </div>
       <slot name="reply"></slot>
-      <div class="yc-msg__body" dir="auto"><slot></slot><span v-if="edited" class="yc-msg__edited"> ({{ chatT('edited') }})</span></div>
+      <div class="yc-msg__body" dir="auto">
+        <span v-if="deleted" class="yc-msg__deleted"><i class="yi yi-trash" aria-hidden="true"></i>{{ chatT('deleted') }}</span>
+        <template v-else><slot></slot><span v-if="edited" class="yc-msg__edited"> ({{ chatT('edited') }})</span></template>
+      </div>
+      <div v-if="state" class="yc-msg__state" :class="`yc-msg__state--${state}`" :role="state === 'failed' ? 'alert' : 'status'">
+        <i class="yi" :class="state === 'failed' ? 'yi-alert' : 'yi-clock'" aria-hidden="true"></i>
+        <span>{{ state === 'failed' ? chatT('failed') : chatT('sending') }}</span>
+        <slot name="state"></slot>
+      </div>
       <slot name="attachments"></slot>
       <slot name="reactions"></slot>
       <slot name="thread"></slot>
@@ -50,6 +58,8 @@ const props = defineProps({
   pinned: { type: Boolean, default: false },
   selected: { type: Boolean, default: false },
   pending: { type: Boolean, default: false },
+  state: { type: String, default: '', validator: (v) => ['', 'sending', 'failed'].includes(v) },
+  deleted: { type: Boolean, default: false },
   actionsInside: { type: Boolean, default: false },
 });
 const authorLabel = computed(() => (props.continuation ? undefined : `${props.author} ${props.time}`));
@@ -84,8 +94,66 @@ const shortTime = computed(() => props.time.replace(/\s?(AM|PM)$/i, ''));
 .yc-msg--mention:hover {
   background: rgb(var(--yc-mention) / 0.18);
 }
-.yc-msg--pending {
+.yc-msg--pending .yc-msg__main,
+.yc-msg--pending .yc-msg__gutter {
   opacity: 0.6;
+}
+.yc-msg--failed,
+.yc-msg--failed:hover {
+  background: rgb(var(--yc-danger) / 0.07);
+  box-shadow: inset 3px 0 0 rgb(var(--yc-danger));
+}
+[dir='rtl'] .yc-msg--failed {
+  box-shadow: inset -3px 0 0 rgb(var(--yc-danger));
+}
+.yc-msg__state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 2px;
+  color: rgb(var(--yc-muted));
+  font-size: var(--yc-fs-xs);
+  font-weight: 600;
+  line-height: 20px;
+}
+.yc-msg__state--failed {
+  color: rgb(var(--yc-danger));
+}
+.yc-msg__state .yc-msg__link {
+  min-height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--yc-r-sm);
+  background: transparent;
+  color: rgb(var(--yc-accent));
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--yc-dur);
+}
+.yc-msg__state .yc-msg__link:hover {
+  background: rgb(var(--yc-hover-strong));
+}
+.yc-msg__state .yc-msg__link--danger {
+  color: rgb(var(--yc-danger));
+}
+.yc-msg__deleted {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px dashed rgb(var(--yc-line));
+  border-radius: var(--yc-r-md);
+  color: rgb(var(--yc-muted));
+  font-size: var(--yc-fs-base);
+  font-style: italic;
+  line-height: 20px;
+}
+@media (pointer: coarse) {
+  .yc-msg__state .yc-msg__link {
+    min-height: 44px;
+  }
 }
 .yc-msg__gutter {
   display: flex;

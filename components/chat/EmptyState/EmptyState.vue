@@ -1,6 +1,6 @@
 <template>
   <div class="yc-empty">
-    <svg class="yc-empty__art" viewBox="0 0 160 120" aria-hidden="true">
+    <svg class="yc-empty__art" :class="`yc-empty__art--${tone}`" viewBox="0 0 160 120" aria-hidden="true">
       <rect x="22" y="22" width="84" height="56" rx="14" fill="rgb(var(--yc-accent) / 0.14)" />
       <path d="M44 78v16l18-16z" fill="rgb(var(--yc-accent) / 0.14)" />
       <rect x="40" y="38" width="48" height="6" rx="3" fill="rgb(var(--yc-accent))" />
@@ -10,6 +10,7 @@
       <rect x="86" y="62" width="36" height="6" rx="3" fill="rgb(var(--yc-muted) / 0.6)" />
       <rect x="86" y="74" width="24" height="6" rx="3" fill="rgb(var(--yc-muted) / 0.35)" />
     </svg>
+    <span v-if="tone !== 'default'" class="yc-empty__glyph" :class="`yc-empty__glyph--${tone}`" aria-hidden="true"><i class="yi" :class="glyphs[tone]"></i></span>
     <component :is="`h${level}`" class="yc-empty__title">{{ title }}</component>
     <p v-if="description" class="yc-empty__desc">{{ description }}</p>
     <div class="yc-empty__actions"><slot></slot></div>
@@ -25,7 +26,9 @@ defineProps({
   title: { type: String, required: true },
   description: { type: String, default: '' },
   level: { type: Number, default: 2 },
+  tone: { type: String, default: 'default', validator: (v) => ['default', 'search', 'error', 'lock', 'offline'].includes(v) },
 });
+const glyphs = { search: 'yi-search', error: 'yi-alert', lock: 'yi-lock', offline: 'yi-error' };
 </script>
 
 <style>
@@ -43,6 +46,41 @@ defineProps({
   width: 160px;
   height: 120px;
   margin-bottom: 8px;
+}
+.yc-empty__art--search,
+.yc-empty__art--error,
+.yc-empty__art--lock,
+.yc-empty__art--offline {
+  height: 96px;
+  margin-bottom: 0;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.yc-empty__glyph {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-top: -28px;
+  margin-bottom: 8px;
+  border: 3px solid rgb(var(--yc-canvas));
+  border-radius: 50%;
+  background: rgb(var(--yc-hover-strong));
+  color: rgb(var(--yc-text-2));
+  font-size: 20px;
+}
+.yc-empty__glyph--error,
+.yc-empty__glyph--offline {
+  background: rgb(var(--yc-danger) / 0.14);
+  color: rgb(var(--yc-danger));
+}
+.yc-empty__glyph--lock {
+  background: rgb(var(--yc-mention) / 0.2);
+  color: rgb(var(--yc-text));
+}
+.yc-empty__glyph--search {
+  background: rgb(var(--yc-accent) / 0.14);
+  color: rgb(var(--yc-accent));
 }
 .yc-empty__title {
   margin: 0;

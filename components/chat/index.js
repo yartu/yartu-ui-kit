@@ -1,4 +1,5 @@
 import YChatAvatar from './Avatar';
+import YChatBanner from './Banner';
 import YChatBadge from './Badge';
 import YChatBottomTabs from './BottomTabs';
 import YChatCallCard from './CallCard';
@@ -32,10 +33,12 @@ import YChatSidebar from './Sidebar';
 import YChatSidebarSection from './SidebarSection';
 import YChatThreadChip from './ThreadChip';
 import YChatTypingIndicator from './TypingIndicator';
+import YChatUploadItem from './UploadItem';
 import YChatWorkspaceRail from './WorkspaceRail';
 
 export {
   YChatAvatar,
+  YChatBanner,
   YChatBadge,
   YChatBottomTabs,
   YChatCallCard,
@@ -69,5 +72,6 @@ export {
   YChatSidebarSection,
   YChatThreadChip,
   YChatTypingIndicator,
+  YChatUploadItem,
   YChatWorkspaceRail,
 };
