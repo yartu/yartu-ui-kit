@@ -3,10 +3,10 @@
     <span class="yc-ev__icon" aria-hidden="true"><i :class="iconClass"></i></span>
     <div class="yc-ev__body">
       <span class="yc-ev__text"><slot></slot></span>
-      <span v-if="meta" class="yc-ev__meta">{{ meta }}</span>
+      <span v-if="meta" class="yc-ev__meta"><bdi>{{ meta }}</bdi></span>
       <slot name="actions"></slot>
     </div>
-    <time v-if="time" class="yc-ev__time">{{ time }}</time>
+    <time v-if="time" class="yc-ev__time"><bdi>{{ time }}</bdi></time>
   </div>
 </template>
 

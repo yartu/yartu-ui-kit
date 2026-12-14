@@ -5,9 +5,9 @@
     </div>
     <div class="yc-upload__main">
       <p class="yc-upload__name" dir="auto">{{ name }}</p>
-      <p v-if="error" class="yc-upload__caption yc-upload__caption--error">{{ error }}</p>
+      <p v-if="error" class="yc-upload__caption yc-upload__caption--error"><bdi>{{ error }}</bdi></p>
       <template v-else>
-        <p v-if="caption" class="yc-upload__caption">{{ caption }}</p>
+        <p v-if="caption" class="yc-upload__caption"><bdi>{{ caption }}</bdi></p>
         <div
           v-if="progress !== null"
           class="yc-upload__bar"

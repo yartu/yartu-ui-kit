@@ -3,7 +3,7 @@
     <y-chat-avatar :name="name" :src="avatarSrc" size="lg" shape="circle" :class="{ 'yc-call__ring': state !== 'active' }" />
     <div class="yc-call__text">
       <span class="yc-call__name" dir="auto">{{ name }}</span>
-      <span class="yc-call__state">{{ title }}<template v-if="meta"> · {{ meta }}</template></span>
+      <span class="yc-call__state">{{ title }}<template v-if="meta"> · <bdi>{{ meta }}</bdi></template></span>
     </div>
     <div class="yc-call__actions"><slot></slot></div>
   </div>

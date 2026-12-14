@@ -69,4 +69,25 @@ test('EmptyState tone adds a glyph', async () => {
   assert.ok(out.includes('yc-empty__glyph--lock'));
 });
 
+test('UploadItem isolates caption and error for bidi', async () => {
+  const U = await load('UploadItem');
+  const html = (props) => renderToString(createSSRApp({ render: () => h(U, { name: 'f', ...props }) }));
+  assert.ok((await html({ caption: '2,4 MB · %62', progress: 62 })).includes('<bdi>2,4 MB · %62</bdi>'));
+  const err = await html({ error: 'x' });
+  assert.ok(err.includes('<bdi>x</bdi>') && err.includes('role="alert"'));
+});
+
+test('CallCard isolates meta only when present', async () => {
+  const C = await load('CallCard');
+  const html = (props) => renderToString(createSSRApp({ render: () => h(C, { name: 'n', ...props }) }));
+  assert.ok((await html({ meta: '1:05' })).includes('<bdi>1:05</bdi>'));
+  assert.ok(!(await html({})).includes('<bdi>'));
+});
+
+test('EventRow isolates meta and time', async () => {
+  const E = await load('EventRow');
+  const out = await renderToString(createSSRApp({ render: () => h(E, { meta: '1:05', time: '10:00' }) }));
+  assert.ok(out.includes('<bdi>1:05</bdi>') && out.includes('<bdi>10:00</bdi>'));
+});
+
 test.after(() => server.close());
