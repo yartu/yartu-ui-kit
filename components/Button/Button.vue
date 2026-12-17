@@ -120,7 +120,7 @@ const buttonClass = computed(() => [
   'inline-flex items-center justify-center',
   'disabled:cursor-not-allowed',
   {
-    'bg-BLUE text-white hover:bg-HOVER-BLUE disabled:bg-LIGHTBLUE-3': props.primary,
+    'bg-BLUE-SOLID text-white hover:bg-HOVER-BLUE-SOLID disabled:bg-LIGHTBLUE-3': props.primary,
     'border border-BORDER bg-white text-BLUE hover:bg-LIGHTBLUE-5 disabled:bg-GREY-3': props.secondary,
     'bg-BLACK-2 text-white hover:bg-BLACK-3 disabled:bg-GREY-3 disabled:border-BORDER disabled:border': props.tertiary,
     'bg-RED text-white hover:bg-RED-3 disabled:opacity-50': props.error,

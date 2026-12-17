@@ -93,7 +93,7 @@
                   :key="item"
                   :class="[
                     timeData.h == index
-                      ? 'bg-BLUE text-white'
+                      ? 'bg-BLUE-SOLID text-white'
                       : 'text-BLACK-2 hover:bg-LIGHTBLUE-6',
                     minuteBtnClass,
                   ]"
@@ -120,7 +120,7 @@
                   :key="item"
                   :class="[
                     timeData.m == index
-                      ? 'bg-BLUE text-white'
+                      ? 'bg-BLUE-SOLID text-white'
                       : 'text-BLACK-2 hover:bg-LIGHTBLUE-6',
                     minuteBtnClass,
                   ]"

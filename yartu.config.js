@@ -33,6 +33,8 @@ const globalConfig = {
         'BLACK-3': 'rgb(var(--y-black-3) / <alpha-value>)',
         BLACKOVERLAY: 'rgb(var(--y-overlay) / 0.5)',
         BLUE: 'rgb(var(--y-blue) / <alpha-value>)',
+        'BLUE-SOLID': 'rgb(var(--y-blue-solid) / <alpha-value>)',
+        'HOVER-BLUE-SOLID': 'rgb(var(--y-hover-blue-solid) / <alpha-value>)',
         'BLUE-2': 'rgb(var(--y-blue-2) / <alpha-value>)',
         'BLUE-3': 'rgb(var(--y-blue) / 0.12)',
         BUD: 'rgb(var(--y-bud) / <alpha-value>)',

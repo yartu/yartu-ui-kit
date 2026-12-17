@@ -39,6 +39,8 @@
     --y-blue: 54 99 242;
     --y-blue-2: 84 106 123;
     --y-hover-blue: 14 61 211;
+    --y-blue-solid: 54 99 242;
+    --y-hover-blue-solid: 14 61 211;
     --y-indigo: 100 103 242;
     --y-red: 235 99 99;
     --y-red-2: 255 101 66;
@@ -91,6 +93,8 @@
 
     --y-blue: 92 131 255;
     --y-hover-blue: 126 157 255;
+    --y-blue-solid: 54 88 220;
+    --y-hover-blue-solid: 60 95 226;
     --y-indigo: 130 133 255;
     --y-red: 240 124 124;
     --y-red-2: 255 132 101;

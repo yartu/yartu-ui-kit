@@ -54,7 +54,7 @@
             @click="changeMonth(null, index)"
             class="truncate caption w-11 h-11 rounded-md hover:bg-LIGHTBLUE-6 text-BLACK-2 font-semibold"
             :class="{
-              'text-white bg-BLUE hover:!bg-BLUE': active.month === index,
+              'text-white bg-BLUE-SOLID hover:!bg-BLUE-SOLID': active.month === index,
             }"
           >
             {{ month.substring(0, 3) }}
@@ -70,7 +70,7 @@
             @click="changeYear(null, year)"
             class="truncate caption w-11 h-11 rounded-md hover:bg-LIGHTBLUE-6 text-BLACK-2 font-semibold"
             :class="{
-              'text-white bg-BLUE hover:!bg-BLUE': active.year === year,
+              'text-white bg-BLUE-SOLID hover:!bg-BLUE-SOLID': active.year === year,
             }"
           >
             {{ year }}
@@ -91,7 +91,7 @@
                   @click="chooseDate(daysList[7 * (week - 1) + (weekDay - 1)])"
                   :class="[
                     {
-                      'bg-BLUE !text-white hover:!bg-BLUE':
+                      'bg-BLUE-SOLID !text-white hover:!bg-BLUE-SOLID':
                         daysList[7 * (week - 1) + (weekDay - 1)].isSame(
                           selectedDate,
                         ),
